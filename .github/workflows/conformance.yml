@@ -23,7 +23,33 @@ jobs:
           cache-dependency-path: requirements-dev.txt
 
       - name: Install validation dependencies
-        run: python -m pip install -r requirements-dev.txt
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python -m pip install -e ".[websocket]"
 
       - name: Validate schemas and conformance fixtures
-        run: python -m unittest discover -s tests -v
+        run: |
+          python -m unittest discover -s tests -v
+          python -m unittest discover -s packages/python/tests -v
+          dasp-fixtures
+
+      - name: Build reference package wheel
+        run: |
+          python -m pip wheel --no-deps --wheel-dir dist .
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          wheel = next(Path("dist").glob("dreamawake_dasp-*.whl"))
+          with ZipFile(wheel) as archive:
+              names = set(archive.namelist())
+          required = {
+              "dasp/catalogs/message-kinds.v0.1.json",
+              "dasp/fixtures/manifest.json",
+              "dasp/py.typed",
+              "dasp/schemas/envelope.schema.json",
+          }
+          missing = sorted(required - names)
+          if missing:
+              raise SystemExit(f"wheel is missing bundled resources: {missing}")
+          PY

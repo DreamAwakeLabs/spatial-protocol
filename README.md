@@ -32,7 +32,7 @@ docs/                         architecture and agent rules
 roadmap/STATE.md              implementation queue / ground truth
 fixtures/                     shared conformance vectors
 scenarios/                    cross-message semantic conformance scenarios
-packages/                     language bindings (planned)
+packages/                     language bindings and reference clients
 ```
 
 The first alpha is complete when two fake nodes can register, advertise a capability, exchange an idempotent action request/result flow, reject an expired action, and validate the exchange against the same schemas used by every SDK.
@@ -51,3 +51,17 @@ python -m venv .venv
 On Windows, use `.venv\Scripts\python.exe` in place of `.venv/bin/python`.
 
 See [SPEC.md](SPEC.md), [docs/PLATFORM-NEUTRALITY.md](docs/PLATFORM-NEUTRALITY.md), [docs/NARRATIVE-RUNTIME-PROFILE-DRAFT.md](docs/NARRATIVE-RUNTIME-PROFILE-DRAFT.md), and [roadmap/STATE.md](roadmap/STATE.md).
+
+## Python reference package
+
+The Python validator and async reference client live under `packages/python`.
+The built wheel contains the normative schemas, core message-kind catalog, and
+the same conformance fixtures used by CI:
+
+```bash
+python -m pip install -e .
+dasp-fixtures
+dasp-validate fixtures/valid/action-request-look-at.json
+```
+
+Add the WebSocket adapter with `python -m pip install -e ".[websocket]"`.

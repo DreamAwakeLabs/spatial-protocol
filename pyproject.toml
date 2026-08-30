@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dreamawake-dasp"
+version = "0.1.0a0"
+description = "Reference validator and async client for the Dream Awake Spatial Protocol"
+readme = "packages/python/README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Dream Awake Labs" }]
+dependencies = ["jsonschema[format]>=4.26,<5"]
+
+[project.optional-dependencies]
+websocket = ["websockets>=17,<18"]
+
+[project.scripts]
+dasp-validate = "dasp.cli:main"
+dasp-fixtures = "dasp.fixtures:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["packages/python/src/dasp"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"schemas" = "dasp/schemas"
+"catalogs/message-kinds.v0.1.json" = "dasp/catalogs/message-kinds.v0.1.json"
+"fixtures" = "dasp/fixtures"
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/LICENSE",
+  "/README.md",
+  "/pyproject.toml",
+  "/catalogs/message-kinds.v0.1.json",
+  "/fixtures",
+  "/packages/python",
+  "/schemas",
+]
