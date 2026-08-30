@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dreamawake.ai/dasp/0.1/node-offline-payload.schema.json",
+  "title": "DASP Node Offline Payload",
+  "type": "object",
+  "required": ["nodeId", "instanceId", "reason"],
+  "properties": {
+    "nodeId": { "$ref": "node-id.schema.json" },
+    "instanceId": { "$ref": "ulid.schema.json" },
+    "reason": { "enum": ["heartbeatTimeout", "transportClosed", "replaced", "administrative", "protocolError", "unknown"] },
+    "lastSeenAt": { "type": "string", "format": "date-time" },
+    "extensions": { "$ref": "extensions.schema.json" }
+  },
+  "additionalProperties": false
+}

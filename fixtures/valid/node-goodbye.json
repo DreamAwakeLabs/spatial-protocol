@@ -1,0 +1,14 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SC0FN5Q4ZP2X8C9W7B6MRT",
+  "kind": "node.goodbye",
+  "source": "node:runtime-primary",
+  "target": "node:router-primary",
+  "timestamp": "2026-08-17T09:00:00.000Z",
+  "payloadVersion": 1,
+  "payload": {
+    "instanceId": "01K3SA0HMRW2VEJ2DBQ2ZRQV7P",
+    "reason": "shutdown",
+    "message": "Operator requested shutdown"
+  }
+}

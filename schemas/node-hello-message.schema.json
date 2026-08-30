@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dreamawake.ai/dasp/0.1/node-hello-message.schema.json",
+  "title": "DASP Node Hello Message",
+  "allOf": [
+    { "$ref": "envelope.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "kind": { "const": "node.hello" },
+        "payload": { "$ref": "node-hello-payload.schema.json" }
+      }
+    }
+  ]
+}

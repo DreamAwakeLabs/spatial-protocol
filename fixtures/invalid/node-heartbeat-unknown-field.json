@@ -1,0 +1,12 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SC1G9T4BN7M2V6Q5X8DRZW",
+  "kind": "node.heartbeat",
+  "source": "node:runtime-primary",
+  "timestamp": "2026-08-17T08:01:05.000Z",
+  "payloadVersion": 1,
+  "payload": {
+    "instanceId": "01K3SA0HMRW2VEJ2DBQ2ZRQV7P",
+    "load": 0.25
+  }
+}

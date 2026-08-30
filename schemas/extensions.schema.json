@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dreamawake.ai/dasp/0.1/extensions.schema.json",
+  "title": "DASP Namespaced Extensions",
+  "type": "object",
+  "propertyNames": {
+    "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$"
+  },
+  "additionalProperties": { "type": "object" }
+}

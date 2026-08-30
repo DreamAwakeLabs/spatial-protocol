@@ -1,0 +1,16 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SC1C3P8FM5N7X2YQ6B9WRT",
+  "kind": "node.hello",
+  "source": "node:runtime-primary",
+  "timestamp": "2026-08-17T08:00:00.000Z",
+  "payloadVersion": 1,
+  "payload": {
+    "nodeId": "node:runtime-primary",
+    "instanceId": "01K3SA0HMRW2VEJ2DBQ2ZRQV7P",
+    "installationId": "zone:main-room",
+    "nodeKind": "runtime",
+    "software": { "name": "example-runtime-node", "version": "0.1.0" },
+    "supportedSpecVersions": ["0.1"]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SC1P8R5YQ2M7DV6N4B9WZT",
+  "kind": "capability.announce",
+  "source": "node:runtime-primary",
+  "timestamp": "2026-08-17T08:01:01.000Z",
+  "payloadVersion": 1,
+  "payload": {
+    "instanceId": "01K3SA0HMRW2VEJ2DBQ2ZRQV7P",
+    "capabilities": []
+  }
+}

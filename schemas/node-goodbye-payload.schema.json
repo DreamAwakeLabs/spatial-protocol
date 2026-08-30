@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dreamawake.ai/dasp/0.1/node-goodbye-payload.schema.json",
+  "title": "DASP Node Goodbye Payload",
+  "type": "object",
+  "required": ["instanceId", "reason"],
+  "properties": {
+    "instanceId": { "$ref": "ulid.schema.json" },
+    "reason": { "enum": ["shutdown", "restart", "maintenance", "replaced", "error"] },
+    "message": { "type": "string", "maxLength": 512 },
+    "extensions": { "$ref": "extensions.schema.json" }
+  },
+  "additionalProperties": false
+}
