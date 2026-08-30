@@ -96,6 +96,50 @@ class ConformanceFixturesTest(unittest.TestCase):
                         f"invalid fixture unexpectedly passed: {case['instance']}",
                     )
 
+    def test_conformance_vector_minimums(self) -> None:
+        cases = self.manifest["cases"]
+        valid_count = sum(case["valid"] for case in cases)
+        invalid_count = sum(not case["valid"] for case in cases)
+
+        self.assertGreaterEqual(valid_count, 20)
+        self.assertGreaterEqual(invalid_count, 20)
+
+    def test_every_core_message_kind_has_schema_and_valid_fixture(self) -> None:
+        catalog = load_json(CATALOG_DIR / "message-kinds.v0.1.json")
+        entries = catalog["messageKinds"]
+        kinds = [entry["kind"] for entry in entries]
+        schema_names = [entry["schema"] for entry in entries]
+        discovered_message_schemas = {
+            path.name for path in SCHEMA_DIR.glob("*-message.schema.json")
+        }
+
+        self.assertEqual(catalog["specVersion"], "0.1")
+        self.assertEqual(len(kinds), len(set(kinds)), "duplicate message kind")
+        self.assertEqual(
+            len(schema_names), len(set(schema_names)), "duplicate message schema"
+        )
+        self.assertEqual(set(schema_names), discovered_message_schemas)
+
+        valid_cases = [case for case in self.manifest["cases"] if case["valid"]]
+        for entry in entries:
+            with self.subTest(kind=entry["kind"]):
+                matches = []
+                for case in valid_cases:
+                    if case["schema"] != entry["schema"]:
+                        continue
+                    instance = load_json(FIXTURE_DIR / case["instance"])
+                    if instance.get("kind") == entry["kind"]:
+                        matches.append(case)
+                self.assertTrue(matches, "core message kind has no valid fixture")
+
+    def test_protocol_error_fixture_relationships_are_coherent(self) -> None:
+        error = load_json(FIXTURE_DIR / "valid/protocol-error-invalid-message.json")
+        related_message_id = error["payload"]["relatedMessageId"]
+
+        self.assertEqual(error["causationId"], related_message_id)
+        self.assertEqual(error["correlationId"], related_message_id)
+        self.assertNotEqual(error["messageId"], related_message_id)
+
     def test_lifecycle_fixture_relationships_are_coherent(self) -> None:
         hello = load_json(FIXTURE_DIR / "valid/node-hello.json")
         welcome = load_json(FIXTURE_DIR / "valid/node-welcome.json")

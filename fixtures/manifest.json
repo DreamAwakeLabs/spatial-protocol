@@ -81,6 +81,12 @@
       "valid": true
     },
     {
+      "name": "invalid-message protocol error",
+      "schema": "protocol-error-message.schema.json",
+      "instance": "valid/protocol-error-invalid-message.json",
+      "valid": true
+    },
+    {
       "name": "node hello message",
       "schema": "node-hello-message.schema.json",
       "instance": "valid/node-hello.json",
@@ -408,6 +414,18 @@
       "name": "state snapshot has invalid capture timestamp",
       "schema": "state-snapshot-message.schema.json",
       "instance": "invalid/state-snapshot-invalid-captured-at.json",
+      "valid": false
+    },
+    {
+      "name": "protocol error omits target node",
+      "schema": "protocol-error-message.schema.json",
+      "instance": "invalid/protocol-error-missing-target.json",
+      "valid": false
+    },
+    {
+      "name": "protocol error uses invalid machine code",
+      "schema": "protocol-error-message.schema.json",
+      "instance": "invalid/protocol-error-invalid-code.json",
       "valid": false
     },
     {

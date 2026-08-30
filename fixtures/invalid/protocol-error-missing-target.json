@@ -1,0 +1,12 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SF1C9Y7QN4V2D5B6W8RZTP",
+  "kind": "protocol.error",
+  "source": "node:router",
+  "timestamp": "2026-08-17T12:00:02.000Z",
+  "payloadVersion": 1,
+  "payload": {
+    "code": "validation.invalidMessage",
+    "retryable": false
+  }
+}

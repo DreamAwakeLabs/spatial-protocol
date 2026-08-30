@@ -1,0 +1,24 @@
+{
+  "catalogVersion": 1,
+  "specVersion": "0.1",
+  "messageKinds": [
+    { "kind": "node.hello", "schema": "node-hello-message.schema.json" },
+    { "kind": "node.welcome", "schema": "node-welcome-message.schema.json" },
+    { "kind": "node.heartbeat", "schema": "node-heartbeat-message.schema.json" },
+    { "kind": "node.goodbye", "schema": "node-goodbye-message.schema.json" },
+    { "kind": "node.offline", "schema": "node-offline-message.schema.json" },
+    { "kind": "capability.announce", "schema": "capability-announce-message.schema.json" },
+    { "kind": "capability.revoke", "schema": "capability-revoke-message.schema.json" },
+    { "kind": "event.observed", "schema": "event-observed-message.schema.json" },
+    { "kind": "intent.proposed", "schema": "intent-proposed-message.schema.json" },
+    { "kind": "intent.result", "schema": "intent-result-message.schema.json" },
+    { "kind": "action.request", "schema": "action-request-message.schema.json" },
+    { "kind": "action.cancel", "schema": "action-cancel-message.schema.json" },
+    { "kind": "action.result", "schema": "action-result-message.schema.json" },
+    { "kind": "state.request", "schema": "state-request-message.schema.json" },
+    { "kind": "state.snapshot", "schema": "state-snapshot-message.schema.json" },
+    { "kind": "stream.announce", "schema": "stream-announce-message.schema.json" },
+    { "kind": "stream.revoke", "schema": "stream-revoke-message.schema.json" },
+    { "kind": "protocol.error", "schema": "protocol-error-message.schema.json" }
+  ]
+}

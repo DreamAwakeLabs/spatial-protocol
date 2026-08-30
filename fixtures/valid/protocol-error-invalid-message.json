@@ -1,0 +1,21 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SF1B8X4QM7V2D5B6W9RZTP",
+  "kind": "protocol.error",
+  "sessionId": "session:demo-1",
+  "source": "node:router",
+  "target": "node:narrative-adapter",
+  "timestamp": "2026-08-17T12:00:02.000Z",
+  "causationId": "01K3SF0E9X7VN2Q4D6B5W8RZTP",
+  "correlationId": "01K3SF0E9X7VN2Q4D6B5W8RZTP",
+  "payloadVersion": 1,
+  "payload": {
+    "code": "validation.invalidMessage",
+    "retryable": false,
+    "relatedMessageId": "01K3SF0E9X7VN2Q4D6B5W8RZTP",
+    "message": "The message did not satisfy its declared kind schema.",
+    "details": {
+      "schema": "state-request-message.schema.json"
+    }
+  }
+}

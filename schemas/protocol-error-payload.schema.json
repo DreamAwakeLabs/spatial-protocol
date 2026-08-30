@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dreamawake.ai/dasp/0.1/protocol-error-payload.schema.json",
+  "title": "DASP Protocol Error Payload",
+  "type": "object",
+  "required": ["code", "retryable"],
+  "properties": {
+    "code": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[a-z][A-Za-z0-9]*(\\.[a-z][A-Za-z0-9]*)*$"
+    },
+    "retryable": { "type": "boolean" },
+    "relatedMessageId": { "$ref": "ulid.schema.json" },
+    "message": { "type": "string", "maxLength": 1024 },
+    "details": { "type": "object" },
+    "extensions": { "$ref": "extensions.schema.json" }
+  },
+  "additionalProperties": false
+}
