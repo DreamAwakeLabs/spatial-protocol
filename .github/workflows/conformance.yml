@@ -66,3 +66,9 @@ jobs:
           npm --prefix packages/typescript ci
           npm --prefix packages/typescript test
           (cd packages/typescript && npm pack --dry-run)
+
+      - name: Validate portable C++ package
+        run: |
+          cmake -S packages/cpp -B packages/cpp/build/ci -DCMAKE_BUILD_TYPE=Release
+          cmake --build packages/cpp/build/ci --config Release --parallel
+          ctest --test-dir packages/cpp/build/ci -C Release --output-on-failure
