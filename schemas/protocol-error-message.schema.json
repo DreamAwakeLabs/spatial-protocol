@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dreamawake.ai/dasp/0.1/protocol-error-message.schema.json",
+  "title": "DASP Protocol Error Message",
+  "allOf": [
+    { "$ref": "envelope.schema.json" },
+    {
+      "type": "object",
+      "required": ["target"],
+      "properties": {
+        "kind": { "const": "protocol.error" },
+        "payload": { "$ref": "protocol-error-payload.schema.json" }
+      }
+    }
+  ]
+}

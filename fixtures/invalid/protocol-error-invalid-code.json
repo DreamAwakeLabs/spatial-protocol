@@ -1,0 +1,13 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SF1DF7YQN4V2D5B6W8RZTP",
+  "kind": "protocol.error",
+  "source": "node:router",
+  "target": "node:narrative-adapter",
+  "timestamp": "2026-08-17T12:00:02.000Z",
+  "payloadVersion": 1,
+  "payload": {
+    "code": "Validation Error",
+    "retryable": false
+  }
+}

@@ -651,6 +651,16 @@ Revoking an unknown stream is a no-op, and node-offline processing removes every
 stream owned by that instance. DASP events and actions may refer to a stream ID,
 but never embed the high-rate stream itself.
 
+### 13.1 Protocol errors
+
+`protocol.error` reports a rejected or malformed DASP control message to its
+sender. It is always targeted and carries a stable machine `code` plus an
+explicit `retryable` decision. When an error concerns a parsed message, the
+payload SHOULD include `relatedMessageId`, and the envelope SHOULD use that ID
+for correlation/causation as appropriate. Error details MUST be safe to disclose
+to the target and MUST NOT include credentials, stack traces, or private
+provider/runtime internals.
+
 ## 14. Narrative Runtime Profile
 
 The core protocol remains story-engine neutral. A Narrative Runtime Profile will standardize portable concepts such as persona identity, utterances, addressed personas, quest/objective projections, narrative state, attention, participant attribution, and conversation lifecycle.
