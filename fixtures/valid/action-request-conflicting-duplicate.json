@@ -1,0 +1,21 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SE0M8R4YQ7N2DV5X6B9WZT",
+  "kind": "action.request",
+  "sessionId": "session:demo-1",
+  "source": "node:narrative-adapter",
+  "target": "node:runtime-primary",
+  "timestamp": "2026-08-17T11:00:00.250Z",
+  "ttlMs": 5000,
+  "payloadVersion": 1,
+  "payload": {
+    "actionId": "01K3SE09YQ4VN7M2D8X5B6WZRP",
+    "capability": "character.lookAt",
+    "capabilityVersion": 1,
+    "executorEntityId": "embodiment:guide-wall",
+    "targetEntityId": "object:glowing-orb",
+    "arguments": {},
+    "priority": 50,
+    "concurrencyKey": "guide-gaze"
+  }
+}

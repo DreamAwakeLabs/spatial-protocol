@@ -1,0 +1,15 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SE1JM5VN7Q2D8B6W4X9RTP",
+  "kind": "action.result",
+  "source": "node:runtime-primary",
+  "target": "node:narrative-adapter",
+  "timestamp": "2026-08-17T11:00:01.500Z",
+  "causationId": "01K3SE0A2V7QM4N8D5X6B9WZRP",
+  "payloadVersion": 1,
+  "payload": {
+    "actionId": "01K3SE09YQ4VN7M2D8X5B6WZRP",
+    "status": "completed",
+    "code": "ok"
+  }
+}

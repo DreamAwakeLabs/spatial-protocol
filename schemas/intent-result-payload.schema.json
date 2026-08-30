@@ -17,7 +17,7 @@
       "type": "array",
       "maxItems": 128,
       "uniqueItems": true,
-      "items": { "$ref": "ulid.schema.json" }
+      "items": { "$ref": "action-id.schema.json" }
     },
     "data": { "type": "object" },
     "extensions": { "$ref": "extensions.schema.json" }

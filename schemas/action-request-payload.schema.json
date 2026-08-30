@@ -5,7 +5,7 @@
   "type": "object",
   "required": ["actionId", "capability", "capabilityVersion", "arguments"],
   "properties": {
-    "actionId": { "$ref": "ulid.schema.json" },
+    "actionId": { "$ref": "action-id.schema.json" },
     "capability": { "$ref": "capability-name.schema.json" },
     "capabilityVersion": { "type": "integer", "minimum": 1 },
     "executorEntityId": { "$ref": "entity-id.schema.json" },
@@ -13,7 +13,6 @@
     "arguments": { "type": "object" },
     "priority": { "type": "integer", "minimum": 0, "maximum": 100, "default": 50 },
     "concurrencyKey": { "type": "string", "maxLength": 128 },
-    "requireFinalResult": { "type": "boolean", "default": true },
     "extensions": { "$ref": "extensions.schema.json" }
   },
   "additionalProperties": false

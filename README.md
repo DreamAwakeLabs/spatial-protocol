@@ -31,6 +31,7 @@ catalogs/                     portable event/intent names and attribution policy
 docs/                         architecture and agent rules
 roadmap/STATE.md              implementation queue / ground truth
 fixtures/                     shared conformance vectors
+scenarios/                    cross-message semantic conformance scenarios
 packages/                     language bindings (planned)
 ```
 

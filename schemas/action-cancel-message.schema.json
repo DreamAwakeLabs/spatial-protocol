@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dreamawake.ai/dasp/0.1/action-cancel-message.schema.json",
+  "title": "DASP Action Cancel Message",
+  "allOf": [
+    { "$ref": "envelope.schema.json" },
+    {
+      "type": "object",
+      "required": ["target", "correlationId"],
+      "properties": {
+        "kind": { "const": "action.cancel" },
+        "correlationId": { "$ref": "ulid.schema.json" },
+        "payload": { "$ref": "action-cancel-payload.schema.json" }
+      }
+    }
+  ]
+}

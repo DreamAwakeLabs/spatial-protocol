@@ -1,0 +1,33 @@
+{
+  "scenarioVersion": 1,
+  "description": "An executor runs one fresh action once, replays its known state for a late duplicate, rejects a conflicting duplicate, and rejects a never-seen expired action.",
+  "steps": [
+    {
+      "at": "2026-08-17T11:00:02.000Z",
+      "request": "../fixtures/valid/action-request-look-at.json",
+      "expect": { "disposition": "execute" }
+    },
+    {
+      "at": "2026-08-17T11:00:10.000Z",
+      "request": "../fixtures/valid/action-request-look-at.json",
+      "expect": { "disposition": "deduplicate" }
+    },
+    {
+      "at": "2026-08-17T11:00:02.500Z",
+      "request": "../fixtures/valid/action-request-conflicting-duplicate.json",
+      "expect": {
+        "disposition": "reject",
+        "code": "idempotencyConflict"
+      }
+    },
+    {
+      "at": "2026-08-17T11:00:02.000Z",
+      "request": "../fixtures/valid/action-request-expired-at-scenario-clock.json",
+      "expect": {
+        "disposition": "reject",
+        "code": "expired"
+      }
+    }
+  ],
+  "expectedExecutionCount": 1
+}

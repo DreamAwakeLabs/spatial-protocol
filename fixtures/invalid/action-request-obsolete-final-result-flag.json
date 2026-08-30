@@ -1,0 +1,17 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SE1C7R8YQ2M5DV6N4B9WZT",
+  "kind": "action.request",
+  "source": "node:narrative-adapter",
+  "target": "node:runtime-primary",
+  "timestamp": "2026-08-17T11:00:00.000Z",
+  "ttlMs": 5000,
+  "payloadVersion": 1,
+  "payload": {
+    "actionId": "01K3SE1BZ7QM4N2D8V5X6W9RTP",
+    "capability": "character.lookAt",
+    "capabilityVersion": 1,
+    "arguments": {},
+    "requireFinalResult": false
+  }
+}

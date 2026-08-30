@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import unittest
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -14,6 +15,7 @@ SCHEMA_DIR = ROOT / "schemas"
 FIXTURE_DIR = ROOT / "fixtures"
 MANIFEST_PATH = FIXTURE_DIR / "manifest.json"
 CATALOG_DIR = ROOT / "catalogs"
+SCENARIO_DIR = ROOT / "scenarios"
 
 
 def load_json(path: Path) -> Any:
@@ -157,6 +159,57 @@ class ConformanceFixturesTest(unittest.TestCase):
             if entry["type"] == "object.interacted"
         )
         self.assertEqual(object_interacted["participantAttribution"], "required")
+
+    def test_action_idempotency_and_ttl_scenario(self) -> None:
+        scenario = load_json(SCENARIO_DIR / "action-idempotency-ttl.v0.1.json")
+        validator = self.validator_for("action-request-message.schema.json")
+        seen: dict[str, tuple[str, str]] = {}
+        execution_count = 0
+
+        for step in scenario["steps"]:
+            request_path = (SCENARIO_DIR / step["request"]).resolve()
+            request = load_json(request_path)
+            errors = list(validator.iter_errors(request))
+            self.assertFalse(errors, "\n".join(error.message for error in errors))
+
+            action_id = request["payload"]["actionId"]
+            semantic_request = {
+                "sessionId": request.get("sessionId"),
+                "source": request["source"],
+                "target": request.get("target"),
+                "payload": request["payload"],
+            }
+            fingerprint = json.dumps(
+                semantic_request, sort_keys=True, separators=(",", ":")
+            )
+
+            expected = step["expect"]
+            if action_id in seen:
+                known_fingerprint, known_message_id = seen[action_id]
+                if fingerprint == known_fingerprint:
+                    actual = {"disposition": "deduplicate"}
+                    self.assertEqual(request["messageId"], known_message_id)
+                else:
+                    actual = {
+                        "disposition": "reject",
+                        "code": "idempotencyConflict",
+                    }
+            else:
+                now = datetime.fromisoformat(step["at"].replace("Z", "+00:00"))
+                timestamp = datetime.fromisoformat(
+                    request["timestamp"].replace("Z", "+00:00")
+                )
+                expires_at = timestamp + timedelta(milliseconds=request["ttlMs"])
+                if now >= expires_at:
+                    actual = {"disposition": "reject", "code": "expired"}
+                else:
+                    seen[action_id] = (fingerprint, request["messageId"])
+                    execution_count += 1
+                    actual = {"disposition": "execute"}
+
+            self.assertEqual(actual, expected)
+
+        self.assertEqual(execution_count, scenario["expectedExecutionCount"])
 
 
 if __name__ == "__main__":
