@@ -45,6 +45,42 @@
       "valid": true
     },
     {
+      "name": "canonical installation frame",
+      "schema": "coordinate-frame.schema.json",
+      "instance": "valid/coordinate-frame-installation.json",
+      "valid": true
+    },
+    {
+      "name": "installation-space transform",
+      "schema": "transform.schema.json",
+      "instance": "valid/transform-installation.json",
+      "valid": true
+    },
+    {
+      "name": "pose stream announcement",
+      "schema": "stream-announce-message.schema.json",
+      "instance": "valid/stream-announce-pose.json",
+      "valid": true
+    },
+    {
+      "name": "pose stream revocation",
+      "schema": "stream-revoke-message.schema.json",
+      "instance": "valid/stream-revoke-pose.json",
+      "valid": true
+    },
+    {
+      "name": "world-state request",
+      "schema": "state-request-message.schema.json",
+      "instance": "valid/state-request-world.json",
+      "valid": true
+    },
+    {
+      "name": "world-state snapshot",
+      "schema": "state-snapshot-message.schema.json",
+      "instance": "valid/state-snapshot-world.json",
+      "valid": true
+    },
+    {
       "name": "node hello message",
       "schema": "node-hello-message.schema.json",
       "instance": "valid/node-hello.json",
@@ -312,6 +348,66 @@
       "name": "action cancellation has invalid reason",
       "schema": "action-cancel-message.schema.json",
       "instance": "invalid/action-cancel-invalid-reason.json",
+      "valid": false
+    },
+    {
+      "name": "coordinate frame is left handed",
+      "schema": "coordinate-frame.schema.json",
+      "instance": "invalid/coordinate-frame-left-handed.json",
+      "valid": false
+    },
+    {
+      "name": "transform frame has wrong namespace",
+      "schema": "transform.schema.json",
+      "instance": "invalid/transform-wrong-frame-namespace.json",
+      "valid": false
+    },
+    {
+      "name": "transform quaternion component exceeds one",
+      "schema": "transform.schema.json",
+      "instance": "invalid/transform-quaternion-component-out-of-range.json",
+      "valid": false
+    },
+    {
+      "name": "stream descriptor omits endpoint",
+      "schema": "stream-announce-message.schema.json",
+      "instance": "invalid/stream-announce-missing-endpoint.json",
+      "valid": false
+    },
+    {
+      "name": "stream descriptor uses unsupported unit",
+      "schema": "stream-announce-message.schema.json",
+      "instance": "invalid/stream-announce-invalid-unit.json",
+      "valid": false
+    },
+    {
+      "name": "stream descriptor has zero nominal rate",
+      "schema": "stream-announce-message.schema.json",
+      "instance": "invalid/stream-announce-zero-rate.json",
+      "valid": false
+    },
+    {
+      "name": "state request omits target node",
+      "schema": "state-request-message.schema.json",
+      "instance": "invalid/state-request-missing-target.json",
+      "valid": false
+    },
+    {
+      "name": "state snapshot has negative revision",
+      "schema": "state-snapshot-message.schema.json",
+      "instance": "invalid/state-snapshot-negative-revision.json",
+      "valid": false
+    },
+    {
+      "name": "state snapshot omits authority",
+      "schema": "state-snapshot-message.schema.json",
+      "instance": "invalid/state-snapshot-missing-authority.json",
+      "valid": false
+    },
+    {
+      "name": "state snapshot has invalid capture timestamp",
+      "schema": "state-snapshot-message.schema.json",
+      "instance": "invalid/state-snapshot-invalid-captured-at.json",
       "valid": false
     },
     {

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dreamawake.ai/dasp/0.1/state-request-payload.schema.json",
+  "title": "DASP State Request Payload",
+  "type": "object",
+  "required": ["requestId", "stateType"],
+  "properties": {
+    "requestId": { "$ref": "ulid.schema.json" },
+    "stateType": { "$ref": "state-type.schema.json" },
+    "scopeEntityId": { "$ref": "entity-id.schema.json" },
+    "minimumRevision": { "type": "integer", "minimum": 0 },
+    "extensions": { "$ref": "extensions.schema.json" }
+  },
+  "additionalProperties": false
+}

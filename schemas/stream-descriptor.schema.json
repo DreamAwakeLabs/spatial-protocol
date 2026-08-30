@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dreamawake.ai/dasp/0.1/stream-descriptor.schema.json",
+  "title": "DASP Out-of-Band Stream Descriptor",
+  "type": "object",
+  "required": ["streamId", "streamType", "sourceEntityId", "transport", "endpoint", "format"],
+  "properties": {
+    "streamId": { "$ref": "stream-id.schema.json" },
+    "streamType": { "$ref": "stream-type.schema.json" },
+    "sourceEntityId": { "$ref": "entity-id.schema.json" },
+    "transport": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[a-z][A-Za-z0-9]*(\\.[a-z][A-Za-z0-9]*)*$"
+    },
+    "endpoint": { "type": "string", "minLength": 1, "maxLength": 2048 },
+    "format": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "frameId": { "$ref": "frame-id.schema.json" },
+    "units": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][A-Za-z0-9]{0,63}$"
+      },
+      "additionalProperties": { "$ref": "unit-name.schema.json" }
+    },
+    "nominalRateHz": { "type": "number", "exclusiveMinimum": 0 },
+    "description": { "type": "string", "maxLength": 256 },
+    "extensions": { "$ref": "extensions.schema.json" }
+  },
+  "additionalProperties": false
+}

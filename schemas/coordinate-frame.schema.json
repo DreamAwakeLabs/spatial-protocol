@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dreamawake.ai/dasp/0.1/coordinate-frame.schema.json",
+  "title": "DASP Coordinate Frame Descriptor",
+  "type": "object",
+  "required": ["frameId", "handedness", "upAxis", "linearUnit"],
+  "properties": {
+    "frameId": { "$ref": "frame-id.schema.json" },
+    "parentFrameId": { "$ref": "frame-id.schema.json" },
+    "handedness": { "const": "rightHanded" },
+    "upAxis": { "enum": ["x", "y", "z"] },
+    "linearUnit": { "const": "m" },
+    "description": { "type": "string", "maxLength": 256 },
+    "extensions": { "$ref": "extensions.schema.json" }
+  },
+  "additionalProperties": false
+}

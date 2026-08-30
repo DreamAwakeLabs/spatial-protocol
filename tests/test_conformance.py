@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import math
 import unittest
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -210,6 +211,68 @@ class ConformanceFixturesTest(unittest.TestCase):
             self.assertEqual(actual, expected)
 
         self.assertEqual(execution_count, scenario["expectedExecutionCount"])
+
+    def test_transform_normalization_scenario(self) -> None:
+        scenario = load_json(SCENARIO_DIR / "transform-normalization.v0.1.json")
+        validator = self.validator_for("transform.schema.json")
+        tolerance = scenario["normalizationTolerance"]
+
+        for case in scenario["cases"]:
+            with self.subTest(case=case["name"]):
+                transform = case["transform"]
+                errors = list(validator.iter_errors(transform))
+                self.assertFalse(errors, "\n".join(error.message for error in errors))
+
+                rotation = transform["rotation"]
+                norm = math.sqrt(
+                    sum(component * component for component in rotation.values())
+                )
+                semantically_valid = abs(norm - 1.0) <= tolerance
+                self.assertEqual(semantically_valid, case["semanticallyValid"])
+
+    def test_stream_fixture_relationships_are_coherent(self) -> None:
+        announce = load_json(FIXTURE_DIR / "valid/stream-announce-pose.json")
+        revoke = load_json(FIXTURE_DIR / "valid/stream-revoke-pose.json")
+        descriptors = announce["payload"]["streams"]
+        stream_ids = [descriptor["streamId"] for descriptor in descriptors]
+
+        self.assertEqual(len(stream_ids), len(set(stream_ids)))
+        self.assertEqual(revoke["source"], announce["source"])
+        self.assertEqual(revoke["sessionId"], announce["sessionId"])
+        self.assertEqual(
+            revoke["payload"]["instanceId"], announce["payload"]["instanceId"]
+        )
+        self.assertEqual(set(revoke["payload"]["streamIds"]), set(stream_ids))
+
+    def test_state_fixture_relationships_are_coherent(self) -> None:
+        request = load_json(FIXTURE_DIR / "valid/state-request-world.json")
+        snapshot = load_json(FIXTURE_DIR / "valid/state-snapshot-world.json")
+
+        self.assertEqual(snapshot["target"], request["source"])
+        self.assertEqual(snapshot["source"], request["target"])
+        self.assertEqual(snapshot["sessionId"], request["sessionId"])
+        self.assertEqual(
+            snapshot["payload"]["requestId"], request["payload"]["requestId"]
+        )
+        self.assertEqual(snapshot["causationId"], request["messageId"])
+        self.assertEqual(snapshot["correlationId"], request["messageId"])
+        self.assertEqual(
+            snapshot["payload"]["stateType"], request["payload"]["stateType"]
+        )
+        self.assertEqual(
+            snapshot["payload"]["scopeEntityId"], request["payload"]["scopeEntityId"]
+        )
+        self.assertGreaterEqual(
+            snapshot["payload"]["revision"], request["payload"]["minimumRevision"]
+        )
+
+        captured_at = datetime.fromisoformat(
+            snapshot["payload"]["capturedAt"].replace("Z", "+00:00")
+        )
+        emitted_at = datetime.fromisoformat(
+            snapshot["timestamp"].replace("Z", "+00:00")
+        )
+        self.assertLessEqual(captured_at, emitted_at)
 
 
 if __name__ == "__main__":

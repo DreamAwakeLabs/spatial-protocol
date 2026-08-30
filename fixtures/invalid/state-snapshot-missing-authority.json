@@ -1,0 +1,19 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SF0N8X4QM7V2D5B6W9RZTP",
+  "kind": "state.snapshot",
+  "sessionId": "session:demo-1",
+  "source": "node:runtime-primary",
+  "timestamp": "2026-08-17T12:00:01.100Z",
+  "payloadVersion": 1,
+  "payload": {
+    "stateType": "world.runtime",
+    "stateVersion": 1,
+    "scopeEntityId": "scene:main",
+    "revision": 42,
+    "capturedAt": "2026-08-17T12:00:01.050Z",
+    "data": {
+      "phase": "awakened"
+    }
+  }
+}

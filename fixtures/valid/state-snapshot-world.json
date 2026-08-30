@@ -1,0 +1,24 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SF0GB7YQ4M2N8DV5X6WZRP",
+  "kind": "state.snapshot",
+  "sessionId": "session:demo-1",
+  "source": "node:runtime-primary",
+  "target": "node:narrative-adapter",
+  "timestamp": "2026-08-17T12:00:01.100Z",
+  "causationId": "01K3SF0E9X7VN2Q4D6B5W8RZTP",
+  "correlationId": "01K3SF0E9X7VN2Q4D6B5W8RZTP",
+  "payloadVersion": 1,
+  "payload": {
+    "requestId": "01K3SF0DX4QM7N2V8B5W6R9ZTP",
+    "stateType": "world.runtime",
+    "stateVersion": 1,
+    "scopeEntityId": "scene:main",
+    "authorityEntityId": "scene:main",
+    "revision": 42,
+    "capturedAt": "2026-08-17T12:00:01.050Z",
+    "data": {
+      "phase": "awakened"
+    }
+  }
+}

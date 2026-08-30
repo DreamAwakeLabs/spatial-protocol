@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dreamawake.ai/dasp/0.1/stream-id.schema.json",
+  "title": "DASP Stream ID",
+  "allOf": [
+    { "$ref": "entity-id.schema.json" },
+    { "type": "string", "pattern": "^stream:" }
+  ]
+}

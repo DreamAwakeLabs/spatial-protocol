@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dreamawake.ai/dasp/0.1/quaternion.schema.json",
+  "title": "DASP Unit Quaternion",
+  "type": "object",
+  "required": ["x", "y", "z", "w"],
+  "properties": {
+    "x": { "type": "number", "minimum": -1, "maximum": 1 },
+    "y": { "type": "number", "minimum": -1, "maximum": 1 },
+    "z": { "type": "number", "minimum": -1, "maximum": 1 },
+    "w": { "type": "number", "minimum": -1, "maximum": 1 }
+  },
+  "additionalProperties": false
+}

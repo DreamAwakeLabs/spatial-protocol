@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dreamawake.ai/dasp/0.1/state-request-message.schema.json",
+  "title": "DASP State Request Message",
+  "allOf": [
+    { "$ref": "envelope.schema.json" },
+    {
+      "type": "object",
+      "required": ["target", "ttlMs"],
+      "properties": {
+        "kind": { "const": "state.request" },
+        "ttlMs": { "type": "integer", "minimum": 1 },
+        "payload": { "$ref": "state-request-payload.schema.json" }
+      }
+    }
+  ]
+}

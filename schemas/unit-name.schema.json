@@ -1,0 +1,6 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dreamawake.ai/dasp/0.1/unit-name.schema.json",
+  "title": "DASP Stream Field Unit",
+  "enum": ["m", "m/s", "rad", "rad/s", "s", "Hz", "unitless"]
+}

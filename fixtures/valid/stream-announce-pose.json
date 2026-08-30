@@ -1,0 +1,28 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SF0A2V7QM4N8D5X6B9WZRP",
+  "kind": "stream.announce",
+  "sessionId": "session:demo-1",
+  "source": "node:sensor-primary",
+  "timestamp": "2026-08-17T12:00:00.000Z",
+  "payloadVersion": 1,
+  "payload": {
+    "instanceId": "01K3SA0HMRW2VEJ2DBQ2ZRQV7P",
+    "streams": [
+      {
+        "streamId": "stream:body-pose-primary",
+        "streamType": "pose.body",
+        "sourceEntityId": "sensor:body-tracker",
+        "transport": "webrtc",
+        "endpoint": "webrtc://pose/body-primary",
+        "format": "application/x-dasp-body-pose",
+        "frameId": "frame:installation",
+        "units": {
+          "position": "m",
+          "rotation": "rad"
+        },
+        "nominalRateHz": 30
+      }
+    ]
+  }
+}
