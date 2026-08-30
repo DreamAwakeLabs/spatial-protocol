@@ -65,4 +65,4 @@ jobs:
         run: |
           npm --prefix packages/typescript ci
           npm --prefix packages/typescript test
-          npm --prefix packages/typescript pack --dry-run
+          (cd packages/typescript && npm pack --dry-run)
