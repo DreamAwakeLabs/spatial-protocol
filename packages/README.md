@@ -1,8 +1,8 @@
 # DASP language bindings
 
-Planned v0.1 bindings:
+v0.1 bindings:
 
-- `python/` — reference validator/client and simulator utilities
+- `python/` — installable reference validator, async client, optional WebSocket adapter, and shared-fixture runner
 - `typescript/` — browser/operator/node client
 - `cpp/` — portable C++ models/validation helpers usable by Unreal adapters
 

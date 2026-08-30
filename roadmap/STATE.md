@@ -12,7 +12,7 @@ This file is the ground-truth implementation queue. Update it only when reposito
 | PROTO-04 | ✅ done | Action request/cancel/result schemas; idempotency + TTL fixtures | PROTO-01, PROTO-02 |
 | PROTO-05 | ✅ done | Transform/frame/unit + state recovery + stream schemas/fixtures | PROTO-01 |
 | PROTO-06 | ✅ done | 20+ language-neutral valid/invalid conformance vectors | PROTO-02, PROTO-03, PROTO-04, PROTO-05 |
-| PROTO-07 | ⬜ pending | Python validator/reference client + fixture runner | PROTO-06 |
+| PROTO-07 | ✅ done | Python validator/reference client + fixture runner | PROTO-06 |
 | PROTO-08 | ⬜ pending | TypeScript validator/client + same fixtures | PROTO-06 |
 | PROTO-09 | ⬜ pending | C++/Unreal-friendly model/validator strategy + same fixtures | PROTO-06 |
 | PROTO-10 | ⬜ pending | Tag `v0.1.0-alpha.1`; compatibility/versioning notes | PROTO-07, PROTO-08, PROTO-09 |
@@ -21,12 +21,13 @@ This file is the ground-truth implementation queue. Update it only when reposito
 
 ## Immediate next row
 
-`PROTO-07`
+`PROTO-08`
 
-`PROTO-06` audits every core message kind against a machine-readable catalog,
-requires at least 20 positive and 20 negative language-neutral vectors, and adds
-the previously missing `protocol.error` schema family.
+`PROTO-07` packages a Python validator, schema-by-kind dispatcher, validated
+async text client, optional WebSocket adapter, CLI, and the exact shared fixture
+set in a reproducible wheel.
 
-`PROTO-07` now packages the Python validator/reference client and fixture runner.
+`PROTO-08` now implements the TypeScript validator/client against the same
+manifest.
 
 The Narrative Runtime Profile draft is intentionally non-normative until `NARR-00`/`NARR-01`; it exists now to align provider vocabulary without blocking core alpha work.
