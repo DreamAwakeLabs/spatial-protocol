@@ -88,13 +88,30 @@ cue
 stream
 ```
 
-Recommended syntax:
+Normative syntax:
 
 ```regex
-^[a-z][a-z0-9-]*:[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$
+^[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?:[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$
 ```
 
+The namespace is 1-63 lowercase ASCII characters, begins with a letter, and
+ends with a letter or digit. The opaque identifier is 1-128 ASCII characters, is case-sensitive, and is not
+normalized by DASP. Producers MUST preserve an identifier byte-for-byte;
+consumers MUST NOT infer identity from capitalization, percent encoding, or a
+provider-native identifier.
+
+Fields with a narrower identity axis use a namespace-specific schema. In v0.1,
+`source` and `target` are `node:` IDs and `sessionId` is a `session:` ID. A
+generic entity reference uses the broader entity-ID schema. This prevents a
+participant, persona, or sensor identifier from accidentally being treated as a
+node or experience session.
+
 Static authored entities SHOULD use stable readable slugs. Dynamic entities SHOULD use ULIDs.
+
+DASP fields specified as ULIDs use the canonical 26-character uppercase
+Crockford Base32 representation. The first character is restricted to `0`-`7`
+so the value fits the ULID 128-bit range. ULID-valued fields do not accept
+lowercase or the ambiguous characters `I`, `L`, `O`, or `U`.
 
 ### 3.1 Identity axes
 
@@ -158,17 +175,55 @@ Every control message uses the same envelope:
 
 Required fields are `specVersion`, `messageId`, `kind`, `source`, `timestamp`, `payloadVersion`, and `payload`.
 
-`sessionId` is required for experience-scoped traffic and may be omitted during initial node registration or installation health operations. `sessionId` names the DASP experience scope; it does not imply one player, one socket, or one provider-native session.
+`kind` contains at least two dotted lower-camel-style segments, such as
+`node.hello` or `action.request`. Experimental/private kinds use the same grammar
+and begin with an `x.` namespace.
 
-`messageId` is a globally unique ULID. Retransmission of the same logical message SHOULD preserve the original message ID when deduplication is desired. Provider adapters SHOULD map a stable DASP event `messageId` one-to-one onto a provider-native idempotency token where the provider requires one.
+`source` is the `node:` ID of the producer. If present, `target` is the `node:`
+ID of the intended receiver. Transport authentication and routing policy MUST
+confirm those claims rather than trusting the envelope alone.
+
+`sessionId` is a `session:` ID. It is required for experience-scoped traffic and may be omitted during initial node registration or installation health operations. `sessionId` names the DASP experience scope; it does not imply one player, one socket, or one provider-native session.
+
+`messageId` is a globally unique canonical ULID. Retransmission of the same
+logical message MUST preserve the original message ID. A genuinely new
+occurrence or state transition receives a new message ID even if its payload is
+identical. Provider adapters SHOULD map a stable DASP event `messageId`
+one-to-one onto a provider-native idempotency token where the provider requires
+one.
+
+`timestamp` is an RFC 3339 `date-time`. Producers SHOULD emit UTC timestamps
+with a `Z` suffix. Consumers MUST honor an explicit numeric offset and compare
+instants rather than timestamp strings.
 
 `sequence` is optional and monotonically increasing within a node instance/session scope. It is diagnostic ordering, not a global total order.
 
-`traceId` groups a causal chain. `causationId` points to the message that directly caused the message. `correlationId` groups application workflows when a trace is broader than one request.
+`traceId`, `causationId`, and `correlationId`, when non-null, are canonical
+ULIDs. `traceId` groups a causal chain. `causationId` is the `messageId` of the
+message that directly caused this message. `correlationId` groups an application
+workflow when a trace is broader than one request; producers SHOULD use the
+initiating message's `messageId` when one exists. JSON Schema validates the ID
+shape, while routers and conformance tests enforce relationship semantics that
+cannot be expressed by the schema alone.
 
-`ttlMs` is measured from `timestamp`. Expired actions and intents MUST NOT begin execution.
+`ttlMs` is either null or a positive integer measured from `timestamp`. Expired actions and intents MUST NOT begin execution.
 
-Top-level schemas are strict. Vendor/private data belongs in namespaced `extensions` and MUST be safely ignorable by clients that do not understand it.
+`payloadVersion` is a positive integer scoped to `kind`; it versions the payload,
+not the envelope or transport.
+
+Top-level schemas are strict. Vendor/private data belongs in `extensions` under
+reverse-DNS keys containing at least one dot, such as `com.example.runtime`.
+Each extension value is an object and MUST be safely ignorable by clients that
+do not understand it.
+
+### 5.1 Pre-alpha compatibility decision
+
+`PROTO-01` ratifies the v0.1 identifier and envelope shapes while the protocol is
+still pre-alpha. It intentionally tightens the unratified starter schemas by
+requiring namespace-correct session/node IDs, canonical 128-bit ULIDs, dotted
+message kinds, RFC 3339 timestamps during conformance validation, and
+reverse-DNS extension objects. These changes remain within `specVersion: "0.1"`;
+no released DASP version is being broken.
 
 ## 6. Node lifecycle
 

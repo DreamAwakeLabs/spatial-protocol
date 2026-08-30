@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dreamawake.ai/dasp/0.1/ulid.schema.json",
+  "title": "Canonical ULID",
+  "description": "A 128-bit ULID in canonical uppercase Crockford Base32 form.",
+  "type": "string",
+  "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+}

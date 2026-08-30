@@ -1,0 +1,21 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SB5J2GJ4S2H8M5YQ1N7C9D",
+  "kind": "event.observed",
+  "sessionId": "session:01K3S90TE6CK8TEKFG7JK0B5AA",
+  "source": "node:sensor-primary",
+  "target": "node:runtime-primary",
+  "timestamp": "2026-08-17T08:00:00.123Z",
+  "sequence": 42,
+  "traceId": "01K3SB5A8JYN7KK3BG6KCVV29E",
+  "causationId": "01K3SB58YXS7KE7HGV5G2X9JXK",
+  "correlationId": "01K3SB57PRQYP5Q11AMRFKEXPG",
+  "ttlMs": 5000,
+  "payloadVersion": 1,
+  "payload": {},
+  "extensions": {
+    "com.example.runtime": {
+      "diagnosticLabel": "fixture"
+    }
+  }
+}

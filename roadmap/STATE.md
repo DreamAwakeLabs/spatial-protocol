@@ -6,7 +6,7 @@ This file is the ground-truth implementation queue. Update it only when reposito
 |---|---|---|---|
 | PROTO-00 | ✅ done | Repository bootstrap, Apache-2.0, canonical spec, agent rules | — |
 | NARR-DRAFT | ✅ done | Non-binding provider-neutral Narrative Runtime Profile vocabulary draft for cross-provider alignment | PROTO-00 |
-| PROTO-01 | ⬜ pending | Verify/finalize entity IDs + envelope schemas and RED/green fixtures | PROTO-00 |
+| PROTO-01 | ✅ done | Verify/finalize entity IDs + envelope schemas and RED/green fixtures | PROTO-00 |
 | PROTO-02 | ⬜ pending | Node lifecycle + capability discovery schemas/fixtures | PROTO-01 |
 | PROTO-03 | ⬜ pending | Event + Intent payload schemas and catalogs; explicit participant attribution conventions | PROTO-01 |
 | PROTO-04 | ⬜ pending | Action request/cancel/result schemas; idempotency + TTL fixtures | PROTO-01, PROTO-02 |
@@ -21,8 +21,16 @@ This file is the ground-truth implementation queue. Update it only when reposito
 
 ## Immediate next row
 
-`PROTO-01`
+`PROTO-02`
 
-Starter schemas exist, but they have **not** passed the full conformance and cross-language review required by PROTO-01/04. Treat them as implementation inputs, not already-ratified completion.
+`PROTO-01` ratified canonical entity/node/session/ULID schemas, the strict v0.1
+envelope, and a language-neutral manifest with executable RED/green fixtures.
+CI validates schema correctness, RFC 3339 formats, reference resolution, fixture
+coverage, and expected pass/fail behavior.
+
+Starter lifecycle and capability schemas still require the cross-language and
+conformance review in `PROTO-02`. Action semantics and TTL/idempotency behavior
+remain unratified until `PROTO-04`; the current action schemas are implementation
+inputs only.
 
 The Narrative Runtime Profile draft is intentionally non-normative until `NARR-00`/`NARR-01`; it exists now to align provider vocabulary without blocking core alpha work.

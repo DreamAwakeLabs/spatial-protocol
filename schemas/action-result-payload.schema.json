@@ -5,7 +5,7 @@
   "type": "object",
   "required": ["actionId", "status", "code"],
   "properties": {
-    "actionId": { "type": "string", "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$" },
+    "actionId": { "$ref": "ulid.schema.json" },
     "status": { "enum": ["accepted", "rejected", "started", "progress", "completed", "failed", "cancelled", "timedOut"] },
     "code": { "type": "string", "minLength": 1, "maxLength": 128 },
     "message": { "type": ["string", "null"], "maxLength": 1024 },

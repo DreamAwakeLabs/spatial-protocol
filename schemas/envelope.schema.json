@@ -6,22 +6,39 @@
   "required": ["specVersion", "messageId", "kind", "source", "timestamp", "payloadVersion", "payload"],
   "properties": {
     "specVersion": { "const": "0.1" },
-    "messageId": { "type": "string", "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$" },
-    "kind": { "type": "string", "minLength": 1, "maxLength": 96 },
-    "sessionId": { "$ref": "entity-id.schema.json" },
+    "messageId": { "$ref": "ulid.schema.json" },
+    "kind": {
+      "type": "string",
+      "maxLength": 96,
+      "pattern": "^[a-z][A-Za-z0-9]*(\\.[a-z][A-Za-z0-9]*)+$"
+    },
+    "sessionId": { "$ref": "session-id.schema.json" },
     "source": { "$ref": "node-id.schema.json" },
     "target": { "$ref": "node-id.schema.json" },
     "timestamp": { "type": "string", "format": "date-time" },
     "sequence": { "type": "integer", "minimum": 0 },
-    "traceId": { "type": "string", "minLength": 1, "maxLength": 128 },
-    "causationId": { "type": ["string", "null"] },
-    "correlationId": { "type": ["string", "null"] },
+    "traceId": { "$ref": "ulid.schema.json" },
+    "causationId": {
+      "anyOf": [
+        { "$ref": "ulid.schema.json" },
+        { "type": "null" }
+      ]
+    },
+    "correlationId": {
+      "anyOf": [
+        { "$ref": "ulid.schema.json" },
+        { "type": "null" }
+      ]
+    },
     "ttlMs": { "type": ["integer", "null"], "minimum": 1 },
     "payloadVersion": { "type": "integer", "minimum": 1 },
     "payload": { "type": "object" },
     "extensions": {
       "type": "object",
-      "propertyNames": { "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]+$" }
+      "propertyNames": {
+        "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$"
+      },
+      "additionalProperties": { "type": "object" }
     }
   },
   "additionalProperties": false

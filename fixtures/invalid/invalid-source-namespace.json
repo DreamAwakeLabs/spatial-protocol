@@ -1,0 +1,9 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SB5J2GJ4S2H8M5YQ1N7C9D",
+  "kind": "event.observed",
+  "source": "sensor:camera-1",
+  "timestamp": "2026-08-17T08:00:00Z",
+  "payloadVersion": 1,
+  "payload": {}
+}

@@ -1,0 +1,162 @@
+{
+  "manifestVersion": 1,
+  "description": "Language-neutral DASP conformance cases. Each case names its schema, JSON instance, and expected validity.",
+  "cases": [
+    {
+      "name": "completed action envelope",
+      "schema": "envelope.schema.json",
+      "instance": "valid/action-completed.json",
+      "valid": true
+    },
+    {
+      "name": "node hello envelope",
+      "schema": "envelope.schema.json",
+      "instance": "valid/node-hello.json",
+      "valid": true
+    },
+    {
+      "name": "minimal envelope",
+      "schema": "envelope.schema.json",
+      "instance": "valid/minimal-envelope.json",
+      "valid": true
+    },
+    {
+      "name": "complete envelope",
+      "schema": "envelope.schema.json",
+      "instance": "valid/full-envelope.json",
+      "valid": true
+    },
+    {
+      "name": "static entity id",
+      "schema": "entity-id.schema.json",
+      "instance": "valid/entity-id-static.json",
+      "valid": true
+    },
+    {
+      "name": "dynamic entity id",
+      "schema": "entity-id.schema.json",
+      "instance": "valid/entity-id-dynamic.json",
+      "valid": true
+    },
+    {
+      "name": "node id",
+      "schema": "node-id.schema.json",
+      "instance": "valid/node-id.json",
+      "valid": true
+    },
+    {
+      "name": "session id",
+      "schema": "session-id.schema.json",
+      "instance": "valid/session-id.json",
+      "valid": true
+    },
+    {
+      "name": "canonical ULID",
+      "schema": "ulid.schema.json",
+      "instance": "valid/ulid.json",
+      "valid": true
+    },
+    {
+      "name": "unknown envelope field",
+      "schema": "envelope.schema.json",
+      "instance": "invalid/unknown-top-level-field.json",
+      "valid": false
+    },
+    {
+      "name": "overflowing message ULID",
+      "schema": "envelope.schema.json",
+      "instance": "invalid/invalid-message-id.json",
+      "valid": false
+    },
+    {
+      "name": "invalid message kind grammar",
+      "schema": "envelope.schema.json",
+      "instance": "invalid/invalid-kind.json",
+      "valid": false
+    },
+    {
+      "name": "session field uses participant namespace",
+      "schema": "envelope.schema.json",
+      "instance": "invalid/invalid-session-namespace.json",
+      "valid": false
+    },
+    {
+      "name": "source field uses sensor namespace",
+      "schema": "envelope.schema.json",
+      "instance": "invalid/invalid-source-namespace.json",
+      "valid": false
+    },
+    {
+      "name": "invalid RFC 3339 timestamp",
+      "schema": "envelope.schema.json",
+      "instance": "invalid/invalid-timestamp.json",
+      "valid": false
+    },
+    {
+      "name": "non-ULID causation id",
+      "schema": "envelope.schema.json",
+      "instance": "invalid/invalid-causation-id.json",
+      "valid": false
+    },
+    {
+      "name": "non-ULID correlation id",
+      "schema": "envelope.schema.json",
+      "instance": "invalid/invalid-correlation-id.json",
+      "valid": false
+    },
+    {
+      "name": "zero TTL",
+      "schema": "envelope.schema.json",
+      "instance": "invalid/invalid-zero-ttl.json",
+      "valid": false
+    },
+    {
+      "name": "unnamespaced extension",
+      "schema": "envelope.schema.json",
+      "instance": "invalid/unnamespaced-extension.json",
+      "valid": false
+    },
+    {
+      "name": "extension value is not an object",
+      "schema": "envelope.schema.json",
+      "instance": "invalid/non-object-extension.json",
+      "valid": false
+    },
+    {
+      "name": "uppercase entity namespace",
+      "schema": "entity-id.schema.json",
+      "instance": "invalid/entity-id-uppercase-namespace.json",
+      "valid": false
+    },
+    {
+      "name": "entity id without namespace",
+      "schema": "entity-id.schema.json",
+      "instance": "invalid/entity-id-missing-namespace.json",
+      "valid": false
+    },
+    {
+      "name": "entity namespace ends in hyphen",
+      "schema": "entity-id.schema.json",
+      "instance": "invalid/entity-id-trailing-namespace-hyphen.json",
+      "valid": false
+    },
+    {
+      "name": "node id with robot namespace",
+      "schema": "node-id.schema.json",
+      "instance": "invalid/node-id-wrong-namespace.json",
+      "valid": false
+    },
+    {
+      "name": "session id with participant namespace",
+      "schema": "session-id.schema.json",
+      "instance": "invalid/session-id-wrong-namespace.json",
+      "valid": false
+    },
+    {
+      "name": "ULID exceeds 128-bit range",
+      "schema": "ulid.schema.json",
+      "instance": "invalid/ulid-overflow.json",
+      "valid": false
+    }
+  ]
+}
