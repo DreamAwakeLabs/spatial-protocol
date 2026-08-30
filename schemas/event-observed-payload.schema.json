@@ -3,17 +3,32 @@
   "$id": "https://schemas.dreamawake.ai/dasp/0.1/event-observed-payload.schema.json",
   "title": "DASP Observed Event Payload",
   "type": "object",
-  "required": ["eventId", "eventType", "data"],
+  "required": ["eventType", "data"],
   "properties": {
-    "eventId": { "$ref": "ulid.schema.json" },
-    "eventType": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*(\\.[a-z][A-Za-z0-9]*)+$" },
+    "eventType": { "$ref": "event-type.schema.json" },
+    "participantId": { "$ref": "participant-id.schema.json" },
     "actorEntityId": { "$ref": "entity-id.schema.json" },
     "targetEntityId": { "$ref": "entity-id.schema.json" },
-    "zoneId": { "$ref": "entity-id.schema.json" },
+    "zoneId": { "$ref": "zone-id.schema.json" },
+    "observerEntityId": { "$ref": "entity-id.schema.json" },
     "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
-    "provenance": { "type": "string", "maxLength": 128 },
     "data": { "type": "object" },
     "extensions": { "$ref": "extensions.schema.json" }
   },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "eventType": {
+            "anyOf": [
+              { "pattern": "^participant\\." },
+              { "const": "object.interacted" }
+            ]
+          }
+        }
+      },
+      "then": { "required": ["participantId"] }
+    }
+  ],
   "additionalProperties": false
 }

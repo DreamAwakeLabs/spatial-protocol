@@ -1,0 +1,22 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SD0GB7YQ4M2N8DV5X6WZRP",
+  "kind": "intent.proposed",
+  "sessionId": "session:demo-1",
+  "source": "node:narrative-adapter",
+  "target": "node:runtime-primary",
+  "timestamp": "2026-08-17T10:00:11.000Z",
+  "ttlMs": 5000,
+  "payloadVersion": 1,
+  "payload": {
+    "intentId": "01K3SD0FZ8QM4N2D7V5X6W9RTP",
+    "intentType": "participant.engage",
+    "participantId": "participant:visitor-1",
+    "proposerEntityId": "persona:guide",
+    "targetEntityId": "participant:visitor-1",
+    "priority": 60,
+    "data": {
+      "tone": "curious"
+    }
+  }
+}

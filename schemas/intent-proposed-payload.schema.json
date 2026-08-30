@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dreamawake.ai/dasp/0.1/intent-proposed-payload.schema.json",
+  "title": "DASP Proposed Intent Payload",
+  "type": "object",
+  "required": ["intentId", "intentType", "data"],
+  "properties": {
+    "intentId": { "$ref": "ulid.schema.json" },
+    "intentType": { "$ref": "intent-type.schema.json" },
+    "participantId": { "$ref": "participant-id.schema.json" },
+    "proposerEntityId": { "$ref": "entity-id.schema.json" },
+    "targetEntityId": { "$ref": "entity-id.schema.json" },
+    "priority": { "type": "integer", "minimum": 0, "maximum": 100, "default": 50 },
+    "data": { "type": "object" },
+    "extensions": { "$ref": "extensions.schema.json" }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "intentType": { "pattern": "^participant\\." }
+        }
+      },
+      "then": { "required": ["participantId"] }
+    }
+  ],
+  "additionalProperties": false
+}

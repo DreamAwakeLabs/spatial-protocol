@@ -392,6 +392,29 @@ music.setIntent
 
 `event.observed` states a fact that a source claims occurred. Events are immutable facts once accepted into a durable event log.
 
+The envelope `messageId` is the event's stable identity; there is no second
+payload event ID that could disagree with it. Retrying the same logical fact
+MUST preserve `messageId`. A repeated real-world occurrence receives a new
+`messageId` even when its payload is identical.
+
+The payload contains:
+
+- `eventType`: a portable dotted semantic name;
+- `participantId`: explicit participant attribution when required or known;
+- `actorEntityId`: the semantic entity that acted, if one exists;
+- `targetEntityId`: the semantic entity affected, if one exists;
+- `zoneId`: a `zone:` reference when spatial zone context matters;
+- `observerEntityId`: the semantic sensor/observer behind the source node, when
+  useful;
+- `confidence`: optional observation confidence from 0 through 1;
+- `data`: event-type-specific semantic data;
+- namespaced `extensions` for safely ignorable private details.
+
+Envelope `source` identifies the producing node. `observerEntityId` does not
+replace source identity or authority; it identifies a semantic observer such as
+a sensor entity behind an aggregating node. Model names, platform object paths,
+and provider-native provenance belong in extensions or local diagnostics.
+
 Examples:
 
 ```text
@@ -407,11 +430,26 @@ music.bar
 music.sectionChanged
 ```
 
-Participant-scoped events SHOULD carry an explicit `participantId` in their payload or a profile-defined participant reference. Consumers MUST NOT infer participant identity from `source`, transport connection, or session membership.
+Every `participant.*` event and every core event cataloged with required
+participant attribution MUST carry `participantId`. `object.interacted` requires
+it because an object interaction without the responsible participant cannot
+ground multiplayer narrative/game state safely. `actorEntityId` may equal the
+participant ID, but it does not replace the explicit participant axis.
+
+For catalog types whose attribution is optional, include `participantId` when
+the fact is participant-scoped and omit it only when the fact is genuinely
+shared/global. Consumers MUST NOT infer participant identity from `source`,
+`target`, transport connection, node identity, session membership, persona, or
+provider-native session.
 
 Events MAY carry provenance and confidence. Confidence never turns a speculative observation into authority; downstream policy decides what evidence is sufficient.
 
 A physical/game runtime should be authoritative for facts it directly executes or senses, such as collision, object pickup, zone entry, device completion, and transforms.
+
+`catalogs/event-types.v0.1.json` is the shared v0.1 catalog. It assigns meaning
+and participant-attribution policy to core names without turning the catalog
+into a closed enum. Other valid dotted names are allowed; experimental/private
+names begin with `x.`.
 
 ## 9. Intents
 
@@ -422,6 +460,41 @@ Examples include "increase musical tension", "engage the visitor", or "make the 
 An intent is not proof that anything happened. It must resolve into actions, a refusal, or a no-op result.
 
 Use an action instead when the intended executor and capability are already known.
+
+`intent.proposed` contains a stable logical `intentId`, portable `intentType`,
+optional explicit `participantId`, optional proposer/target entity references,
+priority from 0 through 100, and type-specific semantic `data`. Every
+`participant.*` intent requires `participantId`; other catalog types include it
+whenever the desired outcome is participant-scoped. Envelope TTL determines
+whether planning/execution may begin.
+
+`intent.result` refers to the logical `intentId` and reports one of:
+
+```text
+accepted
+rejected
+planned
+completed
+failed
+noOp
+cancelled
+expired
+```
+
+`accepted` means the receiver accepted responsibility for resolving the intent;
+it does not mean the desired outcome happened. `planned` may include the unique
+logical `actionIds` created to pursue it. Terminal statuses are `rejected`,
+`completed`, `failed`, `noOp`, `cancelled`, and `expired`. A stable machine code
+is required; human-readable messages are optional.
+
+Results SHOULD use envelope `causationId` to reference the message that directly
+caused them and `correlationId` to preserve the broader workflow. Actual physical
+or runtime truth still comes from terminal action results and authoritative
+events, not from an intent result claiming success without grounding.
+
+`catalogs/intent-types.v0.1.json` is the shared v0.1 intent catalog. Like the
+event catalog, it is extensible rather than an enum and records explicit
+participant-attribution policy.
 
 ## 10. Actions
 

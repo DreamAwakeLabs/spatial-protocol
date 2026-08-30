@@ -1,0 +1,19 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SD0C5R8YQ2M7DV6N4B9WZT",
+  "kind": "event.observed",
+  "sessionId": "session:demo-1",
+  "source": "node:runtime-primary",
+  "timestamp": "2026-08-17T10:00:05.000Z",
+  "payloadVersion": 1,
+  "payload": {
+    "eventType": "object.interacted",
+    "participantId": "participant:visitor-1",
+    "actorEntityId": "participant:visitor-1",
+    "targetEntityId": "object:glowing-orb",
+    "confidence": 1.0,
+    "data": {
+      "interaction": "activate"
+    }
+  }
+}

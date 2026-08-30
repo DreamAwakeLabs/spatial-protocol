@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_DIR = ROOT / "schemas"
 FIXTURE_DIR = ROOT / "fixtures"
 MANIFEST_PATH = FIXTURE_DIR / "manifest.json"
+CATALOG_DIR = ROOT / "catalogs"
 
 
 def load_json(path: Path) -> Any:
@@ -122,6 +123,40 @@ class ConformanceFixturesTest(unittest.TestCase):
 
         self.assertEqual(offline["payload"]["nodeId"], node_id)
         self.assertEqual(offline["payload"]["instanceId"], instance_id)
+
+    def test_core_type_catalogs(self) -> None:
+        catalogs = (
+            ("event-types.v0.1.json", "event-type.schema.json"),
+            ("intent-types.v0.1.json", "intent-type.schema.json"),
+        )
+
+        for catalog_name, schema_name in catalogs:
+            with self.subTest(catalog=catalog_name):
+                catalog = load_json(CATALOG_DIR / catalog_name)
+                entries = catalog["types"]
+                names = [entry["type"] for entry in entries]
+
+                self.assertEqual(catalog["specVersion"], "0.1")
+                self.assertEqual(len(names), len(set(names)), "duplicate catalog type")
+
+                validator = self.validator_for(schema_name)
+                for entry in entries:
+                    self.assertIn(
+                        entry["participantAttribution"], ("required", "optional")
+                    )
+                    self.assertTrue(entry["description"])
+                    self.assertFalse(list(validator.iter_errors(entry["type"])))
+                    if entry["type"].startswith("participant."):
+                        self.assertEqual(
+                            entry["participantAttribution"], "required"
+                        )
+
+        event_catalog = load_json(CATALOG_DIR / "event-types.v0.1.json")
+        object_interacted = next(
+            entry for entry in event_catalog["types"]
+            if entry["type"] == "object.interacted"
+        )
+        self.assertEqual(object_interacted["participantAttribution"], "required")
 
 
 if __name__ == "__main__":

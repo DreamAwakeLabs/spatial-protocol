@@ -1,0 +1,13 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SD1JM5VN7Q2D8B6W4X9RTP",
+  "kind": "intent.proposed",
+  "source": "node:narrative-adapter",
+  "timestamp": "2026-08-17T10:00:11.000Z",
+  "payloadVersion": 1,
+  "payload": {
+    "intentId": "01K3SD1H9Q7VM4N2D8X5B6WZRP",
+    "intentType": "participant.engage",
+    "data": {}
+  }
+}

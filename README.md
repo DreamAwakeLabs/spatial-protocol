@@ -27,6 +27,7 @@ The same contract should be usable by an Unreal game, Unity application, Apple V
 ```text
 SPEC.md                       normative design
 schemas/                      executable JSON Schemas
+catalogs/                     portable event/intent names and attribution policy
 docs/                         architecture and agent rules
 roadmap/STATE.md              implementation queue / ground truth
 fixtures/                     shared conformance vectors

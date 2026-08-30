@@ -1,0 +1,17 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SD0JM5VN7Q2D8B6W4X9RTP",
+  "kind": "intent.proposed",
+  "sessionId": "session:demo-1",
+  "source": "node:narrative-adapter",
+  "timestamp": "2026-08-17T10:00:12.000Z",
+  "payloadVersion": 1,
+  "payload": {
+    "intentId": "01K3SD0H9Q7VM4N2D8X5B6WZRP",
+    "intentType": "music.increaseTension",
+    "priority": 50,
+    "data": {
+      "amount": 0.25
+    }
+  }
+}

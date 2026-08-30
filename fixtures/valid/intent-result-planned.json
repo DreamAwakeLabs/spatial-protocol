@@ -1,0 +1,19 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SD0P2X7QM4N8D5V6B9WZRT",
+  "kind": "intent.result",
+  "sessionId": "session:demo-1",
+  "source": "node:runtime-primary",
+  "target": "node:narrative-adapter",
+  "timestamp": "2026-08-17T10:00:12.100Z",
+  "causationId": "01K3SD0GB7YQ4M2N8DV5X6WZRP",
+  "correlationId": "01K3SD0GB7YQ4M2N8DV5X6WZRP",
+  "payloadVersion": 1,
+  "payload": {
+    "intentId": "01K3SD0FZ8QM4N2D7V5X6W9RTP",
+    "status": "planned",
+    "code": "actionsCreated",
+    "actionIds": ["01K3SD0N8R4YQ7M2DV5X6B9WZT"],
+    "data": {}
+  }
+}

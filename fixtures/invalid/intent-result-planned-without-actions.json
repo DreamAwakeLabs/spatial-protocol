@@ -1,0 +1,13 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SD1TBY7QM4N2D8V5X6WZRP",
+  "kind": "intent.result",
+  "source": "node:runtime-primary",
+  "timestamp": "2026-08-17T10:00:12.100Z",
+  "payloadVersion": 1,
+  "payload": {
+    "intentId": "01K3SD1H9Q7VM4N2D8X5B6WZRP",
+    "status": "planned",
+    "code": "actionsCreated"
+  }
+}
