@@ -1,14 +1,16 @@
 {
   "specVersion": "0.1",
-  "messageId": "01K3S94Y3FCQEC33BHE3G6EVDA",
+  "messageId": "01K3SE0G8X7VN2Q4D6B5W9RZTP",
   "kind": "action.result",
   "sessionId": "session:01K3S90TE6CK8TEKFG7JK0B5AA",
   "source": "node:unreal-primary",
   "target": "node:narrative-adapter",
-  "timestamp": "2026-08-16T23:45:12.482Z",
+  "timestamp": "2026-08-17T11:00:01.500Z",
+  "causationId": "01K3SE0A2V7QM4N8D5X6B9WZRP",
+  "correlationId": "01K3SE0A2V7QM4N8D5X6B9WZRP",
   "payloadVersion": 1,
   "payload": {
-    "actionId": "01K3S94XQVAGKMX9MVDJKX8QYJ",
+    "actionId": "01K3SE09YQ4VN7M2D8X5B6WZRP",
     "status": "completed",
     "code": "ok",
     "data": {}

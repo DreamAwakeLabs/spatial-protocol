@@ -1,0 +1,17 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SE0C5R8YQ2M7DV6N4B9WZT",
+  "kind": "action.result",
+  "sessionId": "session:demo-1",
+  "source": "node:runtime-primary",
+  "target": "node:narrative-adapter",
+  "timestamp": "2026-08-17T11:00:00.100Z",
+  "causationId": "01K3SE0A2V7QM4N8D5X6B9WZRP",
+  "correlationId": "01K3SE0A2V7QM4N8D5X6B9WZRP",
+  "payloadVersion": 1,
+  "payload": {
+    "actionId": "01K3SE09YQ4VN7M2D8X5B6WZRP",
+    "status": "accepted",
+    "code": "accepted"
+  }
+}

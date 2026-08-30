@@ -1,0 +1,6 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dreamawake.ai/dasp/0.1/action-id.schema.json",
+  "title": "DASP Action ID",
+  "$ref": "ulid.schema.json"
+}

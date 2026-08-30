@@ -3,9 +3,45 @@
   "description": "Language-neutral DASP conformance cases. Each case names its schema, JSON instance, and expected validity.",
   "cases": [
     {
-      "name": "completed action envelope",
-      "schema": "envelope.schema.json",
+      "name": "completed action result",
+      "schema": "action-result-message.schema.json",
       "instance": "valid/action-completed.json",
+      "valid": true
+    },
+    {
+      "name": "look-at action request",
+      "schema": "action-request-message.schema.json",
+      "instance": "valid/action-request-look-at.json",
+      "valid": true
+    },
+    {
+      "name": "accepted action result",
+      "schema": "action-result-message.schema.json",
+      "instance": "valid/action-accepted.json",
+      "valid": true
+    },
+    {
+      "name": "progress action result",
+      "schema": "action-result-message.schema.json",
+      "instance": "valid/action-progress.json",
+      "valid": true
+    },
+    {
+      "name": "action cancellation",
+      "schema": "action-cancel-message.schema.json",
+      "instance": "valid/action-cancel.json",
+      "valid": true
+    },
+    {
+      "name": "structurally valid conflicting action duplicate",
+      "schema": "action-request-message.schema.json",
+      "instance": "valid/action-request-conflicting-duplicate.json",
+      "valid": true
+    },
+    {
+      "name": "structurally valid expired action request",
+      "schema": "action-request-message.schema.json",
+      "instance": "valid/action-request-expired-at-scenario-clock.json",
       "valid": true
     },
     {
@@ -240,6 +276,42 @@
       "name": "planned intent result omits actions",
       "schema": "intent-result-message.schema.json",
       "instance": "invalid/intent-result-planned-without-actions.json",
+      "valid": false
+    },
+    {
+      "name": "action request omits TTL",
+      "schema": "action-request-message.schema.json",
+      "instance": "invalid/action-request-missing-ttl.json",
+      "valid": false
+    },
+    {
+      "name": "action request disables terminal result",
+      "schema": "action-request-message.schema.json",
+      "instance": "invalid/action-request-obsolete-final-result-flag.json",
+      "valid": false
+    },
+    {
+      "name": "progress action result omits progress",
+      "schema": "action-result-message.schema.json",
+      "instance": "invalid/action-progress-missing-progress.json",
+      "valid": false
+    },
+    {
+      "name": "completed action result carries progress",
+      "schema": "action-result-message.schema.json",
+      "instance": "invalid/action-completed-with-progress.json",
+      "valid": false
+    },
+    {
+      "name": "action result omits correlation id",
+      "schema": "action-result-message.schema.json",
+      "instance": "invalid/action-result-missing-correlation.json",
+      "valid": false
+    },
+    {
+      "name": "action cancellation has invalid reason",
+      "schema": "action-cancel-message.schema.json",
+      "instance": "invalid/action-cancel-invalid-reason.json",
       "valid": false
     },
     {

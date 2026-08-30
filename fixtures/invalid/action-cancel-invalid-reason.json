@@ -1,0 +1,14 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SE1M8R4YQ7N2DV5X6B9WZT",
+  "kind": "action.cancel",
+  "source": "node:narrative-adapter",
+  "target": "node:runtime-primary",
+  "timestamp": "2026-08-17T11:00:00.800Z",
+  "correlationId": "01K3SE0A2V7QM4N8D5X6B9WZRP",
+  "payloadVersion": 1,
+  "payload": {
+    "actionId": "01K3SE09YQ4VN7M2D8X5B6WZRP",
+    "reason": "changedMyMind"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SE0A2V7QM4N8D5X6B9WZRP",
+  "kind": "action.request",
+  "sessionId": "session:demo-1",
+  "source": "node:narrative-adapter",
+  "target": "node:runtime-primary",
+  "timestamp": "2026-08-17T11:00:00.000Z",
+  "traceId": "01K3SE09X7QM4N2D8V5B6W9RTP",
+  "correlationId": "01K3SE0A2V7QM4N8D5X6B9WZRP",
+  "ttlMs": 5000,
+  "payloadVersion": 1,
+  "payload": {
+    "actionId": "01K3SE09YQ4VN7M2D8X5B6WZRP",
+    "capability": "character.lookAt",
+    "capabilityVersion": 1,
+    "executorEntityId": "embodiment:guide-wall",
+    "targetEntityId": "participant:visitor-1",
+    "arguments": {},
+    "priority": 50,
+    "concurrencyKey": "guide-gaze"
+  }
+}

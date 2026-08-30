@@ -498,7 +498,12 @@ participant-attribution policy.
 
 ## 10. Actions
 
-`action.request` asks an executor to perform a declared capability. The payload includes a stable `actionId`, capability name/version, optional executor and target entities, validated arguments, priority, optional concurrency key, and whether a terminal result is required.
+`action.request` asks an executor to perform a declared capability. The payload includes a stable `actionId`, capability name/version, optional executor and target entities, validated arguments, priority, and optional concurrency key.
+
+Every action request envelope MUST carry a positive `ttlMs`. Every accepted
+action MUST produce exactly one logical terminal result. DASP v0.1 does not offer
+a fire-and-forget flag: external side effects without observable grounding are
+not conforming actions.
 
 An LLM or narrative system MUST NOT request arbitrary engine method names, robot SDK calls, UObject paths, or script fragments. It requests semantic capabilities.
 
@@ -506,11 +511,33 @@ Executors validate locally before side effects.
 
 ### Idempotency
 
-`actionId` identifies the logical action. Re-delivery of an action with the same `actionId` MUST NOT perform the side effect twice. The executor returns the known state/result for that action when possible.
+`actionId` is a globally unique canonical ULID identifying one logical action.
+The executor stores enough action state to suppress duplicates across transport
+retries/reconnects for the supported session lifetime.
+
+On receipt, an executor applies this order:
+
+1. If `actionId` is known and the semantic request matches, do not execute again;
+   return/replay the known current or terminal result.
+2. If `actionId` is known but capability, version, source/session, executor,
+   target, arguments, or other execution semantics differ, reject it with code
+   `idempotencyConflict`; never reinterpret the existing action ID.
+3. If `actionId` is new, enforce TTL and local validation before any side effect.
+
+An exact retransmission preserves both `messageId` and `actionId`. Duplicate
+safety MUST still key on `actionId` so a malformed client cannot cause a second
+side effect merely by changing the envelope ID.
 
 ### TTL
 
-An action whose envelope TTL has expired MUST be rejected before execution.
+An action expires at envelope `timestamp + ttlMs`. A never-seen action at or
+after that instant MUST be rejected before execution with terminal status
+`rejected` and code `expired`.
+
+Known actions are looked up before TTL evaluation so a late duplicate can replay
+known state instead of being misreported as an unexecuted expiration. TTL is an
+admission deadline; it does not automatically cancel an action that started in
+time. Capability/local execution deadlines may later produce `timedOut`.
 
 ### Results
 
@@ -529,15 +556,42 @@ timedOut
 
 A result tells the requester what actually happened. `accepted` is not equivalent to `completed`.
 
-Recommended stable error codes include `invalidArguments`, `capabilityUnavailable`, `targetUnavailable`, `unauthorized`, `expired`, `busy`, `safetyRejected`, `executionFailed`, and `cancelled`.
+`accepted`, `started`, and `progress` are non-terminal. `rejected`, `completed`,
+`failed`, `cancelled`, and `timedOut` are terminal. An executor may transition
+directly from request to a terminal result. It MUST NOT emit a different logical
+terminal result after reaching a terminal state.
 
-Every physically meaningful action SHOULD produce a terminal result so narrative/world state can remain grounded in reality.
+Only `progress` results contain the numeric `progress` field, from 0 through 1.
+All results carry a stable machine `code`. Result envelopes target the requester,
+set `correlationId` to the original action-request message ID, and set
+`causationId` to the request/cancel/result message that directly caused them.
+
+Re-delivery of a previously emitted logical result preserves its original
+`messageId`. This makes result consumption idempotent just like requests.
+
+Recommended stable error codes include `invalidArguments`, `capabilityUnavailable`, `targetUnavailable`, `unauthorized`, `expired`, `idempotencyConflict`, `busy`, `safetyRejected`, `executionFailed`, and `cancelled`.
+
+Every action produces a terminal result so narrative/world state remains grounded in reality.
 
 ## 11. Cancellation and concurrency
 
-`action.cancel` requests cancellation by `actionId`. Cancellation is best-effort unless the capability contract says otherwise. The executor emits a terminal result reflecting what actually happened.
+`action.cancel` targets the executor, carries the original `actionId`, and uses
+the original action-request message ID as `correlationId`. Cancellation is
+best-effort unless the capability contract says otherwise.
 
-Capabilities may declare concurrency semantics such as `parallel`, `serial`, or `replaceByKey`. A `concurrencyKey` can make gaze, speech, visual cue, or similar streams replace an older action without inventing platform-specific APIs.
+If cancellation succeeds, the executor emits terminal `cancelled`. If the action
+already reached a terminal state, it replays that known terminal result. If the
+action cannot be stopped safely, it continues and eventually reports what
+actually happened; receiving a cancel message never fabricates `cancelled`.
+
+Capabilities declare `parallel`, `serial`, or `replaceByKey` concurrency during
+discovery. Under `replaceByKey`, a newer accepted action with the same
+`concurrencyKey` requests cancellation/supersession of the older action. The old
+action still receives its own terminal result, normally `cancelled` with code
+`superseded`. Executors define safe interruption points locally.
+
+Priority and concurrency never bypass authorization, safety, TTL, argument
+validation, or idempotency.
 
 ## 12. State recovery
 

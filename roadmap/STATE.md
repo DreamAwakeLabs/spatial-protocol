@@ -9,7 +9,7 @@ This file is the ground-truth implementation queue. Update it only when reposito
 | PROTO-01 | ✅ done | Verify/finalize entity IDs + envelope schemas and RED/green fixtures | PROTO-00 |
 | PROTO-02 | ✅ done | Node lifecycle + capability discovery schemas/fixtures | PROTO-01 |
 | PROTO-03 | ✅ done | Event + Intent payload schemas and catalogs; explicit participant attribution conventions | PROTO-01 |
-| PROTO-04 | ⬜ pending | Action request/cancel/result schemas; idempotency + TTL fixtures | PROTO-01, PROTO-02 |
+| PROTO-04 | ✅ done | Action request/cancel/result schemas; idempotency + TTL fixtures | PROTO-01, PROTO-02 |
 | PROTO-05 | ⬜ pending | Transform/frame/unit schemas + stream descriptor | PROTO-01 |
 | PROTO-06 | ⬜ pending | 20+ language-neutral valid/invalid conformance vectors | PROTO-02, PROTO-03, PROTO-04, PROTO-05 |
 | PROTO-07 | ⬜ pending | Python validator/reference client + fixture runner | PROTO-06 |
@@ -21,14 +21,15 @@ This file is the ground-truth implementation queue. Update it only when reposito
 
 ## Immediate next row
 
-`PROTO-04`
+`PROTO-05`
 
-`PROTO-03` ratified observed-event and proposed/result-intent messages, open core
-type catalogs, explicit participant attribution, event identity via the stable
-envelope `messageId`, and intent-to-action result references.
+`PROTO-04` ratified request/cancel/result message schemas, mandatory request TTL,
+duplicate/conflict ordering, cancellation/concurrency behavior, progress fields,
+and exactly-one-terminal-result grounding. A language-neutral semantic scenario
+proves execute-once, late duplicate replay, idempotency conflict, and pre-side-
+effect expiration.
 
-`PROTO-04` is now the next row and will ratify action request/cancel/result,
-idempotency, terminal states, and TTL behavior. The current action schemas remain
-implementation inputs until that row passes.
+`PROTO-05` is now the next independent row: coordinate frames, SI units,
+transforms, and out-of-band stream descriptors.
 
 The Narrative Runtime Profile draft is intentionally non-normative until `NARR-00`/`NARR-01`; it exists now to align provider vocabulary without blocking core alpha work.

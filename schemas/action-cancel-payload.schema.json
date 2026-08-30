@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dreamawake.ai/dasp/0.1/action-cancel-payload.schema.json",
+  "title": "DASP Action Cancel Payload",
+  "type": "object",
+  "required": ["actionId", "reason"],
+  "properties": {
+    "actionId": { "$ref": "action-id.schema.json" },
+    "reason": { "enum": ["userRequested", "superseded", "timeout", "shutdown", "safety", "noLongerNeeded"] },
+    "message": { "type": "string", "maxLength": 512 },
+    "extensions": { "$ref": "extensions.schema.json" }
+  },
+  "additionalProperties": false
+}

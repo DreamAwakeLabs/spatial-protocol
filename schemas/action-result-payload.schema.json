@@ -5,13 +5,26 @@
   "type": "object",
   "required": ["actionId", "status", "code"],
   "properties": {
-    "actionId": { "$ref": "ulid.schema.json" },
+    "actionId": { "$ref": "action-id.schema.json" },
     "status": { "enum": ["accepted", "rejected", "started", "progress", "completed", "failed", "cancelled", "timedOut"] },
-    "code": { "type": "string", "minLength": 1, "maxLength": 128 },
-    "message": { "type": ["string", "null"], "maxLength": 1024 },
+    "code": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[a-z][A-Za-z0-9]*(\\.[a-z][A-Za-z0-9]*)*$"
+    },
+    "message": { "type": "string", "maxLength": 1024 },
     "progress": { "type": "number", "minimum": 0, "maximum": 1 },
     "data": { "type": "object" },
     "extensions": { "$ref": "extensions.schema.json" }
   },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "status": { "const": "progress" } }
+      },
+      "then": { "required": ["progress"] },
+      "else": { "not": { "required": ["progress"] } }
+    }
+  ],
   "additionalProperties": false
 }
