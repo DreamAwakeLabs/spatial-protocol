@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dreamawake.ai/dasp/0.1/intent-result-message.schema.json",
+  "title": "DASP Intent Result Message",
+  "allOf": [
+    { "$ref": "envelope.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "kind": { "const": "intent.result" },
+        "payload": { "$ref": "intent-result-payload.schema.json" }
+      }
+    }
+  ]
+}

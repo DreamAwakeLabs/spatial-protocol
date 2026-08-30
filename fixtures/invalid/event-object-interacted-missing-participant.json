@@ -1,0 +1,13 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SD1C7R8YQ2M5DV6N4B9WZT",
+  "kind": "event.observed",
+  "source": "node:runtime-primary",
+  "timestamp": "2026-08-17T10:00:05.000Z",
+  "payloadVersion": 1,
+  "payload": {
+    "eventType": "object.interacted",
+    "targetEntityId": "object:glowing-orb",
+    "data": {}
+  }
+}

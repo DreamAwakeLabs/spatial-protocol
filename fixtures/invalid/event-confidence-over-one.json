@@ -1,0 +1,14 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SD1GB7YQ4M2N8DV5X6WZRP",
+  "kind": "event.observed",
+  "source": "node:sensor-primary",
+  "timestamp": "2026-08-17T10:00:00.000Z",
+  "payloadVersion": 1,
+  "payload": {
+    "eventType": "participant.attentionChanged",
+    "participantId": "participant:visitor-1",
+    "confidence": 1.1,
+    "data": {}
+  }
+}

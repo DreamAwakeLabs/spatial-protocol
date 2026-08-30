@@ -1,0 +1,31 @@
+{
+  "catalogVersion": 1,
+  "specVersion": "0.1",
+  "types": [
+    {
+      "type": "participant.engage",
+      "participantAttribution": "required",
+      "description": "Increase meaningful engagement with one participant."
+    },
+    {
+      "type": "participant.guide",
+      "participantAttribution": "required",
+      "description": "Guide one participant toward a semantic outcome."
+    },
+    {
+      "type": "music.increaseTension",
+      "participantAttribution": "optional",
+      "description": "Increase perceived musical tension without prescribing execution."
+    },
+    {
+      "type": "environment.shiftMood",
+      "participantAttribution": "optional",
+      "description": "Shift an environment toward a named semantic mood."
+    },
+    {
+      "type": "narrative.advanceBeat",
+      "participantAttribution": "optional",
+      "description": "Advance narrative conditions toward a semantic beat."
+    }
+  ]
+}

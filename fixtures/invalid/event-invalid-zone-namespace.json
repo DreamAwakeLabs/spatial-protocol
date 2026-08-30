@@ -1,0 +1,14 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SD1E9X7VN2Q4D6B5W8RZTP",
+  "kind": "event.observed",
+  "source": "node:runtime-primary",
+  "timestamp": "2026-08-17T10:00:00.000Z",
+  "payloadVersion": 1,
+  "payload": {
+    "eventType": "participant.enteredZone",
+    "participantId": "participant:visitor-1",
+    "zoneId": "surface:north-wall",
+    "data": {}
+  }
+}

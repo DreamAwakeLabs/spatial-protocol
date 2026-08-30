@@ -1,0 +1,56 @@
+{
+  "catalogVersion": 1,
+  "specVersion": "0.1",
+  "types": [
+    {
+      "type": "participant.enteredZone",
+      "participantAttribution": "required",
+      "description": "A participant entered a semantic zone."
+    },
+    {
+      "type": "participant.exitedZone",
+      "participantAttribution": "required",
+      "description": "A participant exited a semantic zone."
+    },
+    {
+      "type": "participant.interacted",
+      "participantAttribution": "required",
+      "description": "A participant performed a semantic interaction."
+    },
+    {
+      "type": "participant.attentionChanged",
+      "participantAttribution": "required",
+      "description": "A participant's semantic attention target changed."
+    },
+    {
+      "type": "object.interacted",
+      "participantAttribution": "required",
+      "description": "A participant interacted with a semantic object."
+    },
+    {
+      "type": "scene.entered",
+      "participantAttribution": "optional",
+      "description": "The authoritative runtime entered a semantic scene."
+    },
+    {
+      "type": "world.stateChanged",
+      "participantAttribution": "optional",
+      "description": "An authoritative world-state projection changed."
+    },
+    {
+      "type": "quest.stateChanged",
+      "participantAttribution": "optional",
+      "description": "An authoritative quest-state projection changed."
+    },
+    {
+      "type": "music.bar",
+      "participantAttribution": "optional",
+      "description": "A music authority observed a bar boundary."
+    },
+    {
+      "type": "music.sectionChanged",
+      "participantAttribution": "optional",
+      "description": "A music authority changed semantic section."
+    }
+  ]
+}

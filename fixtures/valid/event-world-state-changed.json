@@ -1,0 +1,15 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SD0E8X7VN2Q4D6B5W9RZTP",
+  "kind": "event.observed",
+  "sessionId": "session:demo-1",
+  "source": "node:runtime-primary",
+  "timestamp": "2026-08-17T10:00:10.000Z",
+  "payloadVersion": 1,
+  "payload": {
+    "eventType": "world.stateChanged",
+    "data": {
+      "state": "awakened"
+    }
+  }
+}

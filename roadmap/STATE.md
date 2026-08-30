@@ -8,7 +8,7 @@ This file is the ground-truth implementation queue. Update it only when reposito
 | NARR-DRAFT | ✅ done | Non-binding provider-neutral Narrative Runtime Profile vocabulary draft for cross-provider alignment | PROTO-00 |
 | PROTO-01 | ✅ done | Verify/finalize entity IDs + envelope schemas and RED/green fixtures | PROTO-00 |
 | PROTO-02 | ✅ done | Node lifecycle + capability discovery schemas/fixtures | PROTO-01 |
-| PROTO-03 | ⬜ pending | Event + Intent payload schemas and catalogs; explicit participant attribution conventions | PROTO-01 |
+| PROTO-03 | ✅ done | Event + Intent payload schemas and catalogs; explicit participant attribution conventions | PROTO-01 |
 | PROTO-04 | ⬜ pending | Action request/cancel/result schemas; idempotency + TTL fixtures | PROTO-01, PROTO-02 |
 | PROTO-05 | ⬜ pending | Transform/frame/unit schemas + stream descriptor | PROTO-01 |
 | PROTO-06 | ⬜ pending | 20+ language-neutral valid/invalid conformance vectors | PROTO-02, PROTO-03, PROTO-04, PROTO-05 |
@@ -21,15 +21,14 @@ This file is the ground-truth implementation queue. Update it only when reposito
 
 ## Immediate next row
 
-`PROTO-03`
+`PROTO-04`
 
-`PROTO-02` added strict, composed whole-message schemas and fixtures for
-hello/welcome/heartbeat/goodbye/offline plus capability announce/revoke. It also
-ratified active-instance replacement, heartbeat/offline ordering, capability-key
-identity, descriptor upsert/revoke behavior, and explicit concurrency discovery.
+`PROTO-03` ratified observed-event and proposed/result-intent messages, open core
+type catalogs, explicit participant attribution, event identity via the stable
+envelope `messageId`, and intent-to-action result references.
 
-`PROTO-03` is now the next independent row. Action semantics and
-TTL/idempotency behavior remain unratified until `PROTO-04`; the current action
-schemas are implementation inputs only.
+`PROTO-04` is now the next row and will ratify action request/cancel/result,
+idempotency, terminal states, and TTL behavior. The current action schemas remain
+implementation inputs until that row passes.
 
 The Narrative Runtime Profile draft is intentionally non-normative until `NARR-00`/`NARR-01`; it exists now to align provider vocabulary without blocking core alpha work.

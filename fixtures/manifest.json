@@ -51,6 +51,42 @@
       "valid": true
     },
     {
+      "name": "participant entered-zone event",
+      "schema": "event-observed-message.schema.json",
+      "instance": "valid/event-participant-entered-zone.json",
+      "valid": true
+    },
+    {
+      "name": "participant object-interaction event",
+      "schema": "event-observed-message.schema.json",
+      "instance": "valid/event-object-interacted.json",
+      "valid": true
+    },
+    {
+      "name": "shared world-state event",
+      "schema": "event-observed-message.schema.json",
+      "instance": "valid/event-world-state-changed.json",
+      "valid": true
+    },
+    {
+      "name": "participant engagement intent",
+      "schema": "intent-proposed-message.schema.json",
+      "instance": "valid/intent-participant-engage.json",
+      "valid": true
+    },
+    {
+      "name": "shared musical tension intent",
+      "schema": "intent-proposed-message.schema.json",
+      "instance": "valid/intent-music-increase-tension.json",
+      "valid": true
+    },
+    {
+      "name": "planned intent result",
+      "schema": "intent-result-message.schema.json",
+      "instance": "valid/intent-result-planned.json",
+      "valid": true
+    },
+    {
       "name": "minimal envelope",
       "schema": "envelope.schema.json",
       "instance": "valid/minimal-envelope.json",
@@ -150,6 +186,60 @@
       "name": "capability revocation is empty",
       "schema": "capability-revoke-message.schema.json",
       "instance": "invalid/capability-revoke-empty.json",
+      "valid": false
+    },
+    {
+      "name": "participant event omits participant id",
+      "schema": "event-observed-message.schema.json",
+      "instance": "invalid/event-participant-missing-id.json",
+      "valid": false
+    },
+    {
+      "name": "object interaction omits participant id",
+      "schema": "event-observed-message.schema.json",
+      "instance": "invalid/event-object-interacted-missing-participant.json",
+      "valid": false
+    },
+    {
+      "name": "event zone uses surface namespace",
+      "schema": "event-observed-message.schema.json",
+      "instance": "invalid/event-invalid-zone-namespace.json",
+      "valid": false
+    },
+    {
+      "name": "event confidence exceeds one",
+      "schema": "event-observed-message.schema.json",
+      "instance": "invalid/event-confidence-over-one.json",
+      "valid": false
+    },
+    {
+      "name": "participant intent omits participant id",
+      "schema": "intent-proposed-message.schema.json",
+      "instance": "invalid/intent-participant-missing-id.json",
+      "valid": false
+    },
+    {
+      "name": "intent priority exceeds maximum",
+      "schema": "intent-proposed-message.schema.json",
+      "instance": "invalid/intent-priority-over-maximum.json",
+      "valid": false
+    },
+    {
+      "name": "intent result has invalid status",
+      "schema": "intent-result-message.schema.json",
+      "instance": "invalid/intent-result-invalid-status.json",
+      "valid": false
+    },
+    {
+      "name": "intent result repeats action id",
+      "schema": "intent-result-message.schema.json",
+      "instance": "invalid/intent-result-duplicate-action-ids.json",
+      "valid": false
+    },
+    {
+      "name": "planned intent result omits actions",
+      "schema": "intent-result-message.schema.json",
+      "instance": "invalid/intent-result-planned-without-actions.json",
       "valid": false
     },
     {

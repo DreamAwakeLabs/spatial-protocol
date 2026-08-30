@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dreamawake.ai/dasp/0.1/intent-proposed-message.schema.json",
+  "title": "DASP Proposed Intent Message",
+  "allOf": [
+    { "$ref": "envelope.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "kind": { "const": "intent.proposed" },
+        "payload": { "$ref": "intent-proposed-payload.schema.json" }
+      }
+    }
+  ]
+}

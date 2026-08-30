@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dreamawake.ai/dasp/0.1/event-observed-message.schema.json",
+  "title": "DASP Observed Event Message",
+  "allOf": [
+    { "$ref": "envelope.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "kind": { "const": "event.observed" },
+        "payload": { "$ref": "event-observed-payload.schema.json" }
+      }
+    }
+  ]
+}
