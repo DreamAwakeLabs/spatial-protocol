@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dreamawake.ai/dasp/0.1/capability-descriptor.schema.json",
+  "title": "DASP Capability Descriptor",
+  "type": "object",
+  "required": ["capability", "capabilityVersion", "concurrency"],
+  "properties": {
+    "capability": { "$ref": "capability-name.schema.json" },
+    "capabilityVersion": { "type": "integer", "minimum": 1 },
+    "executorEntityId": { "$ref": "entity-id.schema.json" },
+    "concurrency": { "enum": ["parallel", "serial", "replaceByKey"] },
+    "description": { "type": "string", "maxLength": 256 },
+    "extensions": { "$ref": "extensions.schema.json" }
+  },
+  "additionalProperties": false
+}

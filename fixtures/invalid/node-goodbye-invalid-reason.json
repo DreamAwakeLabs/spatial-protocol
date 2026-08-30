@@ -1,0 +1,12 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SC1J2V8QM5N7D4X6B9WRTZ",
+  "kind": "node.goodbye",
+  "source": "node:runtime-primary",
+  "timestamp": "2026-08-17T09:00:00.000Z",
+  "payloadVersion": 1,
+  "payload": {
+    "instanceId": "01K3SA0HMRW2VEJ2DBQ2ZRQV7P",
+    "reason": "lunch"
+  }
+}

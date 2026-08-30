@@ -1,0 +1,14 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SC0J2A6YNQ8V5FW7T4DRCM",
+  "kind": "node.offline",
+  "source": "node:router-primary",
+  "timestamp": "2026-08-17T09:00:15.000Z",
+  "payloadVersion": 1,
+  "payload": {
+    "nodeId": "node:runtime-primary",
+    "instanceId": "01K3SA0HMRW2VEJ2DBQ2ZRQV7P",
+    "reason": "heartbeatTimeout",
+    "lastSeenAt": "2026-08-17T09:00:00.000Z"
+  }
+}

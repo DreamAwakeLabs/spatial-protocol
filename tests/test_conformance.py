@@ -47,6 +47,9 @@ class ConformanceFixturesTest(unittest.TestCase):
         )
 
     def test_all_schemas_are_valid_draft_2020_12(self) -> None:
+        schema_ids = [schema.get("$id") for schema in self.schemas.values()]
+        self.assertEqual(len(schema_ids), len(set(schema_ids)), "duplicate schema $id")
+
         for name, schema in self.schemas.items():
             with self.subTest(schema=name):
                 self.assertEqual(
@@ -88,6 +91,37 @@ class ConformanceFixturesTest(unittest.TestCase):
                         errors,
                         f"invalid fixture unexpectedly passed: {case['instance']}",
                     )
+
+    def test_lifecycle_fixture_relationships_are_coherent(self) -> None:
+        hello = load_json(FIXTURE_DIR / "valid/node-hello.json")
+        welcome = load_json(FIXTURE_DIR / "valid/node-welcome.json")
+        heartbeat = load_json(FIXTURE_DIR / "valid/node-heartbeat.json")
+        goodbye = load_json(FIXTURE_DIR / "valid/node-goodbye.json")
+        offline = load_json(FIXTURE_DIR / "valid/node-offline.json")
+        announce = load_json(FIXTURE_DIR / "valid/capability-announce.json")
+        revoke = load_json(FIXTURE_DIR / "valid/capability-revoke.json")
+
+        node_id = hello["source"]
+        instance_id = hello["payload"]["instanceId"]
+
+        self.assertEqual(hello["payload"]["nodeId"], node_id)
+        self.assertEqual(welcome["target"], node_id)
+        self.assertEqual(welcome["payload"]["nodeId"], node_id)
+        self.assertEqual(welcome["payload"]["instanceId"], instance_id)
+        self.assertEqual(
+            welcome["payload"]["negotiatedSpecVersion"], welcome["specVersion"]
+        )
+        self.assertGreater(
+            welcome["payload"]["heartbeatTimeoutMs"],
+            welcome["payload"]["heartbeatIntervalMs"],
+        )
+
+        for message in (heartbeat, goodbye, announce, revoke):
+            self.assertEqual(message["source"], node_id)
+            self.assertEqual(message["payload"]["instanceId"], instance_id)
+
+        self.assertEqual(offline["payload"]["nodeId"], node_id)
+        self.assertEqual(offline["payload"]["instanceId"], instance_id)
 
 
 if __name__ == "__main__":

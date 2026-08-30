@@ -33,13 +33,7 @@
     "ttlMs": { "type": ["integer", "null"], "minimum": 1 },
     "payloadVersion": { "type": "integer", "minimum": 1 },
     "payload": { "type": "object" },
-    "extensions": {
-      "type": "object",
-      "propertyNames": {
-        "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$"
-      },
-      "additionalProperties": { "type": "object" }
-    }
+    "extensions": { "$ref": "extensions.schema.json" }
   },
   "additionalProperties": false
 }

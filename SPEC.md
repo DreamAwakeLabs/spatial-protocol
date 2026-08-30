@@ -238,9 +238,86 @@ no released DASP version is being broken.
 
 A node MUST NOT execute side-effecting actions from a connection before receiving `node.welcome`.
 
-`instanceId` changes on process restart and distinguishes a new process from a reconnecting transport.
+### 6.1 Hello and version negotiation
+
+`node.hello` contains:
+
+```json
+{
+  "nodeId": "node:runtime-primary",
+  "instanceId": "01K3SA0HMRW2VEJ2DBQ2ZRQV7P",
+  "installationId": "installation:example-lab",
+  "nodeKind": "runtime",
+  "displayName": "Primary Runtime",
+  "software": { "name": "example-runtime-node", "version": "0.1.0" },
+  "supportedSpecVersions": ["0.1"]
+}
+```
+
+The hello envelope `source` MUST equal payload `nodeId`. Its
+`supportedSpecVersions` list is ordered by producer preference. The router MUST
+select a version supported by both peers or reject the handshake. The selected
+version appears in `node.welcome.negotiatedSpecVersion`; the welcome envelope
+MUST use that same `specVersion`.
+
+`instanceId` is a canonical ULID created for the lifetime of one process/device
+runtime instance. It changes on process restart and remains stable across
+transport reconnects by that same live instance. A new instance presenting an
+existing `nodeId` atomically replaces the old instance: the router removes the
+old instance's capabilities before routing new actions and reports the old
+instance offline with reason `replaced`.
+
+`installationId` is optional because DASP also supports games, XR sessions, and
+headless systems with no physical installation. When present it uses the
+`installation:` namespace.
+
+### 6.2 Welcome and heartbeat policy
+
+`node.welcome` confirms the node/instance binding and supplies the negotiated
+heartbeat policy:
+
+```json
+{
+  "nodeId": "node:runtime-primary",
+  "instanceId": "01K3SA0HMRW2VEJ2DBQ2ZRQV7P",
+  "negotiatedSpecVersion": "0.1",
+  "heartbeatIntervalMs": 5000,
+  "heartbeatTimeoutMs": 15000
+}
+```
+
+The welcome envelope `target` and payload `nodeId` MUST identify the hello
+source, and the payload `instanceId` MUST equal the hello instance. Both
+heartbeat values are positive integers, and `heartbeatTimeoutMs` MUST be greater
+than `heartbeatIntervalMs`.
+
+After welcome, the node sends `node.heartbeat` with its current `instanceId` at
+the negotiated interval. A router MUST ignore or reject a heartbeat from an
+instance that is not the active instance for the authenticated `source`.
+
+### 6.3 Goodbye and offline
+
+`node.goodbye` is a best-effort graceful departure from the active node instance.
+Its reason is one of `shutdown`, `restart`, `maintenance`, `replaced`, or
+`error`. A lost connection does not fabricate a goodbye.
+
+`node.offline` is a router observation about a node instance, not a message sent
+by the offline node. Reasons are `heartbeatTimeout`, `transportClosed`,
+`replaced`, `administrative`, `protocolError`, or `unknown`. `lastSeenAt`, when
+known, records the latest accepted message or heartbeat instant.
 
 When heartbeat timeout is exceeded, capability availability from that node is revoked before new actions are routed to it.
+
+The same ordering applies to any offline transition: remove the affected
+instance's capability availability first, then publish `node.offline`. A later
+reconnect must complete hello/welcome and re-announce capabilities.
+
+### 6.4 Cross-field conformance
+
+JSON Schema validates the shape of each lifecycle message. Implementations MUST
+also enforce the identity equality, version agreement, active-instance, and
+heartbeat ordering rules above. These cross-field rules are normative even when
+standard JSON Schema cannot express them.
 
 ## 7. Capability discovery
 
@@ -252,11 +329,50 @@ A capability descriptor identifies semantic behavior, not a function name:
   "capabilityVersion": 1,
   "executorEntityId": "embodiment:mara-wall",
   "concurrency": "replaceByKey",
-  "metadata": {}
+  "description": "Direct an embodiment's attention toward a semantic target"
 }
 ```
 
 Discovery is not authorization. The router/executor must still enforce policy, actor/target validity, local safety, and capability-specific validation.
+
+A capability is identified within one active node instance by this key:
+
+```text
+(capability, capabilityVersion, executorEntityId?)
+```
+
+`executorEntityId` is optional. When omitted, the capability is node-level. When
+present, it identifies the semantic entity/embodiment/device that executes the
+capability without exposing a platform-native object handle.
+
+Capability names contain two or more dotted lower-camel-style segments.
+`capabilityVersion` is a positive integer version of that capability's semantic
+argument/result contract; it is independent of DASP `specVersion` and envelope
+`payloadVersion`.
+
+Every descriptor explicitly declares one concurrency mode:
+
+- `parallel`: independent actions may execute concurrently;
+- `serial`: the executor serializes actions for that descriptor;
+- `replaceByKey`: a newer action may replace an older action with the same
+  `concurrencyKey`, subject to the action contract ratified in `PROTO-04`.
+
+`capability.announce` carries one or more descriptors for the sending
+`instanceId`. Descriptors in one announcement MUST have unique capability keys.
+Re-delivery with the same envelope `messageId` is the same announcement. A new
+announcement for an existing key replaces that descriptor for the active
+instance; it does not create another executor.
+
+`capability.revoke` carries one or more capability keys. Revoking a key that is
+already absent is an idempotent no-op. A router MUST reject announcements or
+revocations whose payload `instanceId` is not the active instance for envelope
+`source`.
+
+Descriptor `description` is informational. Private/vendor annotations belong in
+namespaced `extensions`, not an unstructured metadata loophole. Neither is
+authorization, an inline function signature, or permission for an AI system to
+invoke arbitrary runtime methods. Capability-specific arguments remain governed
+by their shared semantic contract and local executor validation.
 
 Examples:
 

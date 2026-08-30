@@ -1,0 +1,16 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SC0B7X0BMCP26Y7VFS8G5J",
+  "kind": "node.welcome",
+  "source": "node:router-primary",
+  "target": "node:runtime-primary",
+  "timestamp": "2026-08-17T08:01:00.000Z",
+  "payloadVersion": 1,
+  "payload": {
+    "nodeId": "node:runtime-primary",
+    "instanceId": "01K3SA0HMRW2VEJ2DBQ2ZRQV7P",
+    "negotiatedSpecVersion": "0.1",
+    "heartbeatIntervalMs": 5000,
+    "heartbeatTimeoutMs": 15000
+  }
+}

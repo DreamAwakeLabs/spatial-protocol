@@ -1,0 +1,21 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SC0M4WQ5G9Z7A2N6X8VRPT",
+  "kind": "capability.announce",
+  "source": "node:runtime-primary",
+  "target": "node:router-primary",
+  "timestamp": "2026-08-17T08:01:01.000Z",
+  "payloadVersion": 1,
+  "payload": {
+    "instanceId": "01K3SA0HMRW2VEJ2DBQ2ZRQV7P",
+    "capabilities": [
+      {
+        "capability": "character.lookAt",
+        "capabilityVersion": 1,
+        "executorEntityId": "embodiment:guide-wall",
+        "concurrency": "replaceByKey",
+        "description": "Direct an embodiment's attention toward a semantic target"
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dreamawake.ai/dasp/0.1/capability-announce-message.schema.json",
+  "title": "DASP Capability Announce Message",
+  "allOf": [
+    { "$ref": "envelope.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "kind": { "const": "capability.announce" },
+        "payload": { "$ref": "capability-announce-payload.schema.json" }
+      }
+    }
+  ]
+}

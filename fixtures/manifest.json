@@ -9,9 +9,45 @@
       "valid": true
     },
     {
-      "name": "node hello envelope",
-      "schema": "envelope.schema.json",
+      "name": "node hello message",
+      "schema": "node-hello-message.schema.json",
       "instance": "valid/node-hello.json",
+      "valid": true
+    },
+    {
+      "name": "node welcome message",
+      "schema": "node-welcome-message.schema.json",
+      "instance": "valid/node-welcome.json",
+      "valid": true
+    },
+    {
+      "name": "node heartbeat message",
+      "schema": "node-heartbeat-message.schema.json",
+      "instance": "valid/node-heartbeat.json",
+      "valid": true
+    },
+    {
+      "name": "node goodbye message",
+      "schema": "node-goodbye-message.schema.json",
+      "instance": "valid/node-goodbye.json",
+      "valid": true
+    },
+    {
+      "name": "node offline message",
+      "schema": "node-offline-message.schema.json",
+      "instance": "valid/node-offline.json",
+      "valid": true
+    },
+    {
+      "name": "capability announcement message",
+      "schema": "capability-announce-message.schema.json",
+      "instance": "valid/capability-announce.json",
+      "valid": true
+    },
+    {
+      "name": "capability revocation message",
+      "schema": "capability-revoke-message.schema.json",
+      "instance": "valid/capability-revoke.json",
       "valid": true
     },
     {
@@ -55,6 +91,66 @@
       "schema": "ulid.schema.json",
       "instance": "valid/ulid.json",
       "valid": true
+    },
+    {
+      "name": "node hello wrapper rejects another lifecycle kind",
+      "schema": "node-hello-message.schema.json",
+      "instance": "invalid/node-hello-wrong-kind.json",
+      "valid": false
+    },
+    {
+      "name": "node hello installation has wrong namespace",
+      "schema": "node-hello-message.schema.json",
+      "instance": "invalid/node-hello-bad-installation-id.json",
+      "valid": false
+    },
+    {
+      "name": "node welcome has zero heartbeat interval",
+      "schema": "node-welcome-message.schema.json",
+      "instance": "invalid/node-welcome-zero-heartbeat.json",
+      "valid": false
+    },
+    {
+      "name": "node heartbeat has unknown payload field",
+      "schema": "node-heartbeat-message.schema.json",
+      "instance": "invalid/node-heartbeat-unknown-field.json",
+      "valid": false
+    },
+    {
+      "name": "node goodbye has invalid reason",
+      "schema": "node-goodbye-message.schema.json",
+      "instance": "invalid/node-goodbye-invalid-reason.json",
+      "valid": false
+    },
+    {
+      "name": "node offline has invalid last-seen timestamp",
+      "schema": "node-offline-message.schema.json",
+      "instance": "invalid/node-offline-invalid-last-seen.json",
+      "valid": false
+    },
+    {
+      "name": "capability announcement is empty",
+      "schema": "capability-announce-message.schema.json",
+      "instance": "invalid/capability-announce-empty.json",
+      "valid": false
+    },
+    {
+      "name": "capability announcement has invalid capability name",
+      "schema": "capability-announce-message.schema.json",
+      "instance": "invalid/capability-announce-invalid-name.json",
+      "valid": false
+    },
+    {
+      "name": "capability announcement omits concurrency",
+      "schema": "capability-announce-message.schema.json",
+      "instance": "invalid/capability-announce-missing-concurrency.json",
+      "valid": false
+    },
+    {
+      "name": "capability revocation is empty",
+      "schema": "capability-revoke-message.schema.json",
+      "instance": "invalid/capability-revoke-empty.json",
+      "valid": false
     },
     {
       "name": "unknown envelope field",

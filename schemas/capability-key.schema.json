@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dreamawake.ai/dasp/0.1/capability-key.schema.json",
+  "title": "DASP Capability Key",
+  "type": "object",
+  "required": ["capability", "capabilityVersion"],
+  "properties": {
+    "capability": { "$ref": "capability-name.schema.json" },
+    "capabilityVersion": { "type": "integer", "minimum": 1 },
+    "executorEntityId": { "$ref": "entity-id.schema.json" }
+  },
+  "additionalProperties": false
+}
