@@ -5,7 +5,7 @@
   "type": "object",
   "required": ["eventId", "eventType", "data"],
   "properties": {
-    "eventId": { "type": "string", "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$" },
+    "eventId": { "$ref": "ulid.schema.json" },
     "eventType": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*(\\.[a-z][A-Za-z0-9]*)+$" },
     "actorEntityId": { "$ref": "entity-id.schema.json" },
     "targetEntityId": { "$ref": "entity-id.schema.json" },

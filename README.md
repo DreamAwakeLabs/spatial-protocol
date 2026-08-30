@@ -35,4 +35,17 @@ packages/                     language bindings (planned)
 
 The first alpha is complete when two fake nodes can register, advertise a capability, exchange an idempotent action request/result flow, reject an expired action, and validate the exchange against the same schemas used by every SDK.
 
+## Validate schemas and fixtures
+
+The fixture manifest is language-neutral. The Python test is repository tooling,
+not a protocol implementation or SDK:
+
+```bash
+python -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+On Windows, use `.venv\Scripts\python.exe` in place of `.venv/bin/python`.
+
 See [SPEC.md](SPEC.md), [docs/PLATFORM-NEUTRALITY.md](docs/PLATFORM-NEUTRALITY.md), [docs/NARRATIVE-RUNTIME-PROFILE-DRAFT.md](docs/NARRATIVE-RUNTIME-PROFILE-DRAFT.md), and [roadmap/STATE.md](roadmap/STATE.md).

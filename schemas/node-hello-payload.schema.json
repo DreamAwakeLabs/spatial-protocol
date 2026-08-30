@@ -6,7 +6,7 @@
   "required": ["nodeId", "instanceId", "nodeKind", "software", "supportedSpecVersions"],
   "properties": {
     "nodeId": { "$ref": "node-id.schema.json" },
-    "instanceId": { "type": "string", "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$" },
+    "instanceId": { "$ref": "ulid.schema.json" },
     "installationId": { "$ref": "entity-id.schema.json" },
     "nodeKind": { "type": "string", "minLength": 1, "maxLength": 64 },
     "displayName": { "type": "string", "maxLength": 128 },
