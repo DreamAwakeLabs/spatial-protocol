@@ -53,3 +53,16 @@ jobs:
           if missing:
               raise SystemExit(f"wheel is missing bundled resources: {missing}")
           PY
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: packages/typescript/package-lock.json
+
+      - name: Validate TypeScript package
+        run: |
+          npm --prefix packages/typescript ci
+          npm --prefix packages/typescript test
+          (cd packages/typescript && npm pack --dry-run)
