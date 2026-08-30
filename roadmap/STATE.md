@@ -10,7 +10,7 @@ This file is the ground-truth implementation queue. Update it only when reposito
 | PROTO-02 | ✅ done | Node lifecycle + capability discovery schemas/fixtures | PROTO-01 |
 | PROTO-03 | ✅ done | Event + Intent payload schemas and catalogs; explicit participant attribution conventions | PROTO-01 |
 | PROTO-04 | ✅ done | Action request/cancel/result schemas; idempotency + TTL fixtures | PROTO-01, PROTO-02 |
-| PROTO-05 | ⬜ pending | Transform/frame/unit schemas + stream descriptor | PROTO-01 |
+| PROTO-05 | ✅ done | Transform/frame/unit + state recovery + stream schemas/fixtures | PROTO-01 |
 | PROTO-06 | ⬜ pending | 20+ language-neutral valid/invalid conformance vectors | PROTO-02, PROTO-03, PROTO-04, PROTO-05 |
 | PROTO-07 | ⬜ pending | Python validator/reference client + fixture runner | PROTO-06 |
 | PROTO-08 | ⬜ pending | TypeScript validator/client + same fixtures | PROTO-06 |
@@ -21,15 +21,14 @@ This file is the ground-truth implementation queue. Update it only when reposito
 
 ## Immediate next row
 
-`PROTO-05`
+`PROTO-06`
 
-`PROTO-04` ratified request/cancel/result message schemas, mandatory request TTL,
-duplicate/conflict ordering, cancellation/concurrency behavior, progress fields,
-and exactly-one-terminal-result grounding. A language-neutral semantic scenario
-proves execute-once, late duplicate replay, idempotency conflict, and pre-side-
-effect expiration.
+`PROTO-05` ratified canonical right-handed frames and SI units, transforms,
+state request/snapshot recovery, and out-of-band stream descriptors. Fixtures
+cover namespace, unit, rate, revision, targeting, and timestamp failures, while
+a semantic scenario verifies quaternion normalization outside JSON Schema.
 
-`PROTO-05` is now the next independent row: coordinate frames, SI units,
-transforms, and out-of-band stream descriptors.
+`PROTO-06` now audits and completes the language-neutral conformance vector set
+across every core message family.
 
 The Narrative Runtime Profile draft is intentionally non-normative until `NARR-00`/`NARR-01`; it exists now to align provider vocabulary without blocking core alpha work.

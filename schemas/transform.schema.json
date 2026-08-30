@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dreamawake.ai/dasp/0.1/transform.schema.json",
+  "title": "DASP Semantic Transform",
+  "type": "object",
+  "required": ["frameId", "positionM", "rotation"],
+  "properties": {
+    "frameId": { "$ref": "frame-id.schema.json" },
+    "positionM": { "$ref": "vector3.schema.json" },
+    "rotation": { "$ref": "quaternion.schema.json" }
+  },
+  "additionalProperties": false
+}

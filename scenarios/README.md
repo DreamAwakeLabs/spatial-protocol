@@ -13,3 +13,7 @@ suites.
 4. a never-seen expired action is rejected as `expired` before side effects.
 
 Scenario-relative request paths are resolved from the scenario directory.
+
+`transform-normalization.v0.1.json` proves that component bounds alone are not
+enough: rotation quaternions must also have unit length within the declared
+tolerance.

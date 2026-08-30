@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dreamawake.ai/dasp/0.1/vector3.schema.json",
+  "title": "DASP Three-Component Vector",
+  "type": "object",
+  "required": ["x", "y", "z"],
+  "properties": {
+    "x": { "type": "number" },
+    "y": { "type": "number" },
+    "z": { "type": "number" }
+  },
+  "additionalProperties": false
+}

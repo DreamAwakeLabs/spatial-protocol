@@ -127,13 +127,19 @@ A DASP session MAY contain multiple participants, runtime nodes, personas, and e
 
 ## 4. Coordinate frames and units
 
-Cross-system geometry MUST identify a frame of reference. The recommended canonical installation frame is:
+Cross-system geometry MUST identify a frame of reference. DASP semantic
+transforms are right-handed and use meters. A coordinate-frame descriptor
+declares its `frameId`, optional parent, up axis, and canonical unit so a receiver
+does not need to infer conventions from the producer platform. The recommended
+canonical installation frame is:
 
 ```text
 frame:installation
 ```
 
-For new installations it is Z-up, right-handed, and measured in meters. Adapters convert from native platform conventions at their boundaries.
+For new installations it is Z-up, right-handed, and measured in meters. Adapters
+MUST convert native units, handedness, axes, and quaternion conventions at their
+boundaries.
 
 A semantic transform is represented as:
 
@@ -147,7 +153,13 @@ A semantic transform is represented as:
 
 Core physical values use SI units. Field names SHOULD carry unit suffixes when ambiguity is plausible, such as `distanceM`, `speedMps`, `durationMs`, and `frequencyHz`.
 
-High-rate poses are not DASP control messages. They use a stream transport whose descriptor declares frame and units.
+Rotation quaternions use `(x, y, z, w)` order and MUST be normalized to unit
+length within `1e-6`; `q` and `-q` describe the same rotation. JSON Schema
+constrains component ranges, while conformance code enforces normalization.
+Core transforms intentionally omit scale.
+
+High-rate poses are not DASP control messages. They use a stream transport whose
+descriptor declares frame and units.
 
 ## 5. Envelope
 
@@ -597,13 +609,27 @@ validation, or idempotency.
 
 DASP supports `state.request` and `state.snapshot` so a reconnecting or newly joined node can recover authoritative projections without replaying every historical message.
 
-Snapshots identify the authority/source, scope, schema version, and monotonic source revision where available.
+`state.request` is targeted, carries a positive TTL, and has a stable logical
+`requestId`. The requester names a `stateType`, may constrain an entity scope,
+and may provide its minimum acceptable revision.
+
+Snapshots identify the authority, scope, state payload version, capture time,
+and a non-negative revision. Revisions MUST increase monotonically within a
+`(source node, state type, scope)` stream. Consumers MUST ignore an older
+revision after observing a newer one in the same stream.
+
+A snapshot may be sent in response to a request or proactively. A response
+copies the logical `requestId`, targets the requester, and uses the request
+message ID for `correlationId`; `causationId` identifies the message that
+directly caused the response. An unsolicited snapshot omits `requestId` and
+need not be targeted.
 
 DASP does not prescribe a global state database. Each subsystem owns its authoritative domain and exposes the projections other nodes need.
 
 ## 13. Streams and media
 
-DASP control traffic must not become a media pipe. `stream.announce` advertises a high-rate stream and how to consume it.
+DASP control traffic MUST NOT become a media pipe. `stream.announce` advertises
+a high-rate stream and how to consume it; stream bytes remain out of band.
 
 Examples of side channels:
 
@@ -613,7 +639,17 @@ Examples of side channels:
 - OSC for dense low-latency scalar control when appropriate;
 - device-native protocols for timing-critical hardware.
 
-The stream descriptor may carry semantic source identity, frame, unit, codec/format, endpoint, and lifecycle information. DASP events/actions may refer to the stream ID.
+Each descriptor carries a stable `streamId`, semantic stream type, source entity,
+transport, endpoint, and format. Spatial or numeric streams SHOULD also declare
+their frame, field-level units, and nominal sample rate. Transport and format
+strings are portable opaque identifiers; they do not authorize access. Endpoints
+and extensions MUST NOT contain reusable credentials or secrets.
+
+Announcements and revocations bind to the sender's active node `instanceId`.
+Re-announcing the same stream ID from that instance replaces its descriptor.
+Revoking an unknown stream is a no-op, and node-offline processing removes every
+stream owned by that instance. DASP events and actions may refer to a stream ID,
+but never embed the high-rate stream itself.
 
 ## 14. Narrative Runtime Profile
 

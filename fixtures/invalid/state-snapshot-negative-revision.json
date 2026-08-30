@@ -1,0 +1,15 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SF1JM5VN7Q2D8B6W4X9RTP",
+  "kind": "state.snapshot",
+  "source": "node:runtime-primary",
+  "timestamp": "2026-08-17T12:00:01.100Z",
+  "payloadVersion": 1,
+  "payload": {
+    "stateType": "world.runtime",
+    "stateVersion": 1,
+    "revision": -1,
+    "capturedAt": "2026-08-17T12:00:01.050Z",
+    "data": {}
+  }
+}

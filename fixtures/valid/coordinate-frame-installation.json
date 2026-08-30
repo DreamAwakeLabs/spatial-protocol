@@ -1,0 +1,7 @@
+{
+  "frameId": "frame:installation",
+  "handedness": "rightHanded",
+  "upAxis": "z",
+  "linearUnit": "m",
+  "description": "Canonical installation frame"
+}

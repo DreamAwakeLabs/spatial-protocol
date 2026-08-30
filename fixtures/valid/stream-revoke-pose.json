@@ -1,0 +1,13 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SF0C5R8YQ2M7DV6N4B9WZT",
+  "kind": "stream.revoke",
+  "sessionId": "session:demo-1",
+  "source": "node:sensor-primary",
+  "timestamp": "2026-08-17T12:10:00.000Z",
+  "payloadVersion": 1,
+  "payload": {
+    "instanceId": "01K3SA0HMRW2VEJ2DBQ2ZRQV7P",
+    "streamIds": ["stream:body-pose-primary"]
+  }
+}

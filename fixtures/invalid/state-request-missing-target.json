@@ -1,0 +1,13 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K3SF1GB7YQ4M2N8DV5X6WZRP",
+  "kind": "state.request",
+  "source": "node:narrative-adapter",
+  "timestamp": "2026-08-17T12:00:01.000Z",
+  "ttlMs": 5000,
+  "payloadVersion": 1,
+  "payload": {
+    "requestId": "01K3SF1FZ8QM4N2D7V5X6W9RTP",
+    "stateType": "world.runtime"
+  }
+}

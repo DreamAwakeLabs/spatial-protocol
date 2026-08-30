@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dreamawake.ai/dasp/0.1/state-snapshot-message.schema.json",
+  "title": "DASP State Snapshot Message",
+  "allOf": [
+    { "$ref": "envelope.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "kind": { "const": "state.snapshot" },
+        "payload": { "$ref": "state-snapshot-payload.schema.json" }
+      }
+    }
+  ]
+}

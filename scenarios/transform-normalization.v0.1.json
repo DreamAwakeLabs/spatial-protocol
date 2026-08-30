@@ -1,0 +1,25 @@
+{
+  "scenarioVersion": 1,
+  "description": "Structurally valid transforms still require normalized rotation quaternions.",
+  "normalizationTolerance": 0.000001,
+  "cases": [
+    {
+      "name": "identity quaternion",
+      "transform": {
+        "frameId": "frame:installation",
+        "positionM": { "x": 0, "y": 0, "z": 0 },
+        "rotation": { "x": 0, "y": 0, "z": 0, "w": 1 }
+      },
+      "semanticallyValid": true
+    },
+    {
+      "name": "non-unit quaternion",
+      "transform": {
+        "frameId": "frame:installation",
+        "positionM": { "x": 0, "y": 0, "z": 0 },
+        "rotation": { "x": 0, "y": 0, "z": 0.5, "w": 0.5 }
+      },
+      "semanticallyValid": false
+    }
+  ]
+}

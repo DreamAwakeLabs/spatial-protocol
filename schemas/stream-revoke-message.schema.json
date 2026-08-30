@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dreamawake.ai/dasp/0.1/stream-revoke-message.schema.json",
+  "title": "DASP Stream Revoke Message",
+  "allOf": [
+    { "$ref": "envelope.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "kind": { "const": "stream.revoke" },
+        "payload": { "$ref": "stream-revoke-payload.schema.json" }
+      }
+    }
+  ]
+}
