@@ -67,3 +67,15 @@ def test_transform_schema_accepts_the_spec_example_and_needs_a_frame() -> None:
     }
     assert validator.is_valid(example)
     assert not validator.is_valid({k: v for k, v in example.items() if k != "frameId"})
+
+
+def test_inline_patterns_in_the_pinned_schemas_equal_the_shared_definitions() -> None:
+    """The seven schemas older than alpha.1 are pinned by hash and keep their inline patterns; they must not drift."""
+    shared = {load(dasp.SCHEMA_DIR / f"{n}.schema.json")["pattern"] for n in ("ulid", "capability-name")}
+    props = {
+        (path.name, key): prop["pattern"]
+        for path in dasp.SCHEMA_DIR.glob("*-payload.schema.json")
+        for key, prop in load(path)["properties"].items()
+        if key in ("actionId", "eventId", "instanceId", "capability", "eventType") and "pattern" in prop
+    }
+    assert props and set(props.values()) <= shared, props

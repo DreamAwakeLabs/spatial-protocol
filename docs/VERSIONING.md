@@ -25,7 +25,7 @@ Pin a release tag, or vendor `schemas/` and check it against `schemas/SHA256SUMS
 
 ### v0.1.0-alpha.1
 
-Kinds with a payload schema: `node.hello`, `node.welcome`, `node.heartbeat`, `node.goodbye`, `capability.announce`, `event.observed`, `action.request`, `action.cancel`, `action.result`, `state.request`, `state.snapshot`, `protocol.error`. Also `transform.schema.json` for the semantic transform, which capabilities and events reference inside `arguments` and `data`.
+Kinds with a payload schema: `node.hello`, `node.welcome`, `node.heartbeat`, `node.goodbye`, `capability.announce`, `event.observed`, `action.request`, `action.cancel`, `action.result`, `state.request`, `state.snapshot`, `protocol.error`. Also `transform.schema.json` for the semantic transform, which capabilities and events reference inside `arguments` and `data`. `ulid.schema.json` and `capability-name.schema.json` hold the two shared string patterns; schemas added from this release on refer to them.
 
 The seven schemas present before this release (`envelope`, `entity-id`, `node-id`, `node-hello-payload`, `action-request-payload`, `action-result-payload`, `event-observed-payload`) are unchanged byte for byte.
 

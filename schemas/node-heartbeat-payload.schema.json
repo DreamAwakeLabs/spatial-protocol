@@ -5,8 +5,7 @@
   "type": "object",
   "properties": {
     "instanceId": {
-      "type": "string",
-      "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$"
+      "$ref": "ulid.schema.json"
     },
     "uptimeMs": {
       "type": "integer",

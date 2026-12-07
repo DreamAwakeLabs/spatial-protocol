@@ -12,8 +12,7 @@
       "$ref": "node-id.schema.json"
     },
     "instanceId": {
-      "type": "string",
-      "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$"
+      "$ref": "ulid.schema.json"
     },
     "negotiatedSpecVersion": {
       "type": "string",
