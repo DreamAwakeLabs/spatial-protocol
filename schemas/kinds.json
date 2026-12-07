@@ -1,0 +1,14 @@
+{
+  "node.hello": "node-hello-payload.schema.json",
+  "node.welcome": "node-welcome-payload.schema.json",
+  "node.heartbeat": "node-heartbeat-payload.schema.json",
+  "node.goodbye": "node-goodbye-payload.schema.json",
+  "capability.announce": "capability-announce-payload.schema.json",
+  "event.observed": "event-observed-payload.schema.json",
+  "action.request": "action-request-payload.schema.json",
+  "action.cancel": "action-cancel-payload.schema.json",
+  "action.result": "action-result-payload.schema.json",
+  "state.request": "state-request-payload.schema.json",
+  "state.snapshot": "state-snapshot-payload.schema.json",
+  "protocol.error": "protocol-error-payload.schema.json"
+}

@@ -1,0 +1,10 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01KDFNH44QX3AKHPESSBYGNEGF",
+  "kind": "state.request",
+  "source": "node:director",
+  "target": "node:venue",
+  "timestamp": "2026-12-07T09:30:00.000Z",
+  "payloadVersion": 1,
+  "payload": {}
+}

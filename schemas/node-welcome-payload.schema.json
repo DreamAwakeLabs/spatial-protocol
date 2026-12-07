@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dreamawake.ai/dasp/0.1/node-welcome-payload.schema.json",
+  "title": "DASP Node Welcome Payload",
+  "type": "object",
+  "required": [
+    "negotiatedSpecVersion",
+    "heartbeat"
+  ],
+  "properties": {
+    "nodeId": {
+      "$ref": "node-id.schema.json"
+    },
+    "instanceId": {
+      "type": "string",
+      "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "negotiatedSpecVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "heartbeat": {
+      "type": "object",
+      "required": [
+        "intervalMs",
+        "timeoutMs"
+      ],
+      "properties": {
+        "intervalMs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "extensions": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

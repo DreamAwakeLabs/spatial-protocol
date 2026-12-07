@@ -1,0 +1,32 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01KMWSMS44MX7GDYPGBDKCFQ5H",
+  "kind": "action.request",
+  "sessionId": "session:01K84G7ZWYRD6Z1RV0WHE6M111",
+  "source": "node:director",
+  "target": "node:venue",
+  "timestamp": "2026-12-07T09:30:00.000Z",
+  "payloadVersion": 1,
+  "payload": {
+    "actionId": "01KCFTA7WAFA6VRJGYM6DM210J",
+    "capability": "x.example.venue.prop.place",
+    "capabilityVersion": 1,
+    "arguments": {
+      "catalogueId": "example/crate",
+      "transform": {
+        "frameId": "frame:installation",
+        "positionM": {
+          "x": 0.5,
+          "y": 1.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        }
+      }
+    }
+  }
+}

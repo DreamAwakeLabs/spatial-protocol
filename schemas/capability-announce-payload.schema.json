@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dreamawake.ai/dasp/0.1/capability-announce-payload.schema.json",
+  "title": "DASP Capability Announce Payload",
+  "type": "object",
+  "required": [
+    "capability",
+    "capabilityVersion"
+  ],
+  "properties": {
+    "capability": {
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9]*(\\.[a-z][A-Za-z0-9]*)+$"
+    },
+    "capabilityVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "executorEntityId": {
+      "$ref": "entity-id.schema.json"
+    },
+    "concurrency": {
+      "enum": [
+        "parallel",
+        "serial",
+        "replaceByKey"
+      ]
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "extensions": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

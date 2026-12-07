@@ -1,0 +1,20 @@
+[project]
+name = "dasp"
+version = "0.1.0a1"
+description = "Dream Awake Spatial Protocol (DASP) v0.1 reference validator"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = ["jsonschema[format-nongpl]>=4.26", "referencing>=0.37"]
+
+[project.optional-dependencies]
+test = ["pytest>=9"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["dasp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

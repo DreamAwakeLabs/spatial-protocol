@@ -2,7 +2,7 @@
 
 Planned v0.1 bindings:
 
-- `python/` — reference validator/client and simulator utilities
+- `python/` — reference validator and fixture runner (present); client and simulator utilities (planned)
 - `typescript/` — browser/operator/node client
 - `cpp/` — portable C++ models/validation helpers usable by Unreal adapters
 

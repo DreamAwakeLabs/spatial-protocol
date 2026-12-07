@@ -1,0 +1,17 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01KK9XGZAX2H6V4P4W1AA5SHKD",
+  "kind": "event.observed",
+  "source": "node:venue",
+  "target": "node:director",
+  "timestamp": "2026-12-07T09:30:00.000Z",
+  "payloadVersion": 1,
+  "payload": {
+    "eventId": "01KWCQ0RVSN4ZFJ1T9SHB40PGT",
+    "eventType": "x.example.venue.defaults.changed",
+    "provenance": "venue",
+    "data": {
+      "savedAtMs": 1792996676415
+    }
+  }
+}

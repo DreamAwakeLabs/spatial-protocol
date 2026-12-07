@@ -1,0 +1,12 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K8SW1H5GM5K2R3GM8GR7K6VF",
+  "kind": "intent.proposed",
+  "source": "node:director",
+  "target": "node:venue",
+  "timestamp": "2026-12-07T09:30:00.000Z",
+  "payloadVersion": 1,
+  "payload": {
+    "anything": "envelope-level validation only"
+  }
+}

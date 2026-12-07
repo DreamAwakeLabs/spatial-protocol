@@ -1,0 +1,27 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01KPJ4AAGAHJXMZY71KRNTCG6G",
+  "kind": "node.welcome",
+  "source": "node:venue",
+  "target": "node:director",
+  "timestamp": "2026-12-07T09:30:00.000Z",
+  "sequence": 1,
+  "causationId": "01KPTP0NX1EBB5G2451W0HFH7B",
+  "extensions": {
+    "x.example.calibration": {
+      "frameId": "frame:installation",
+      "translationM": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "yawDeg": 0
+    }
+  },
+  "payloadVersion": 1,
+  "payload": {
+    "nodeId": "node:venue",
+    "instanceId": "01KKJZS2YFSTBQQ5W6ASQZ1Y2K",
+    "negotiatedSpecVersion": "0.1"
+  }
+}

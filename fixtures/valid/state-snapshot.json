@@ -1,0 +1,27 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01KEZWRAEFJXRDWGNZ7D5200YM",
+  "kind": "state.snapshot",
+  "sessionId": "session:01K84G7ZWYRD6Z1RV0WHE6M111",
+  "source": "node:venue",
+  "target": "node:director",
+  "timestamp": "2026-12-07T09:30:00.000Z",
+  "causationId": "01KK46ESMZ6B231D2ZWNH7B6ES",
+  "payloadVersion": 1,
+  "payload": {
+    "authority": "node:venue",
+    "scope": "session:01K84G7ZWYRD6Z1RV0WHE6M111",
+    "schemaVersion": 1,
+    "revision": 4821,
+    "state": {
+      "sessionId": "session:01K84G7ZWYRD6Z1RV0WHE6M111",
+      "phase": 0,
+      "participants": [
+        {
+          "participantId": "participant:01K0RDV1EWZEPEEXJ1T6BJ7NVC",
+          "role": 1
+        }
+      ]
+    }
+  }
+}
