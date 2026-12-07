@@ -1,0 +1,35 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01KVPM07WWPKSNZ7RRD0HCXTKA",
+  "kind": "event.observed",
+  "sessionId": "session:01K84G7ZWYRD6Z1RV0WHE6M111",
+  "source": "node:venue",
+  "target": "node:director",
+  "timestamp": "2026-12-07T09:30:00.000Z",
+  "sequence": 42,
+  "payloadVersion": 1,
+  "payload": {
+    "eventType": "x.example.venue.prop.placed",
+    "actorEntityId": "participant:01K0RDV1EWZEPEEXJ1T6BJ7NVC",
+    "targetEntityId": "object:prop-7",
+    "zoneId": "zone:stage-1",
+    "provenance": "venue",
+    "data": {
+      "catalogueId": "example/crate",
+      "transform": {
+        "frameId": "frame:installation",
+        "positionM": {
+          "x": 0.5,
+          "y": 1.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        }
+      }
+    }
+  }
+}

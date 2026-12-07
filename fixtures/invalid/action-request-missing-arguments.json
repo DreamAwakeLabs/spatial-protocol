@@ -1,0 +1,17 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K98N7R4E5HQJ7XH62J005T72",
+  "kind": "action.request",
+  "sessionId": "session:01K84G7ZWYRD6Z1RV0WHE6M111",
+  "source": "node:director",
+  "target": "node:venue",
+  "timestamp": "2026-12-07T09:30:00.000Z",
+  "ttlMs": 5000,
+  "payloadVersion": 1,
+  "payload": {
+    "actionId": "01KSAAE0CESPPXH0R8DV3YQCTZ",
+    "capability": "x.example.venue.session.start",
+    "capabilityVersion": 1,
+    "targetEntityId": "session:01K84G7ZWYRD6Z1RV0WHE6M111"
+  }
+}

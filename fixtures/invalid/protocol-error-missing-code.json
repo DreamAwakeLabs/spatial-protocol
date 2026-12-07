@@ -1,0 +1,13 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01KCV4H4GB693DV235YQ6M282W",
+  "kind": "protocol.error",
+  "source": "node:venue",
+  "target": "node:director",
+  "timestamp": "2026-12-07T09:30:00.000Z",
+  "causationId": "01K7V5C1Z8HCWRNHGFF3BPV3PT",
+  "payloadVersion": 1,
+  "payload": {
+    "message": "intent.proposed is not handled by this node"
+  }
+}

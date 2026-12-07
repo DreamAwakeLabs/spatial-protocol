@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dreamawake.ai/dasp/0.1/node-heartbeat-payload.schema.json",
+  "title": "DASP Node Heartbeat Payload",
+  "type": "object",
+  "properties": {
+    "instanceId": {
+      "$ref": "ulid.schema.json"
+    },
+    "uptimeMs": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "extensions": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

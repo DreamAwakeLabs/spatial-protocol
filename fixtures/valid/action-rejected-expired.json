@@ -1,0 +1,17 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01K2MDBKVA3FG4WVGWX0SNAGZ1",
+  "kind": "action.result",
+  "sessionId": "session:01K84G7ZWYRD6Z1RV0WHE6M111",
+  "source": "node:venue",
+  "target": "node:director",
+  "timestamp": "2026-12-07T09:30:00.000Z",
+  "causationId": "01K4410JPZY96M4BB99MK6J8D9",
+  "payloadVersion": 1,
+  "payload": {
+    "actionId": "01KSAAE0CESPPXH0R8DV3YQCTZ",
+    "status": "rejected",
+    "code": "expired",
+    "message": "timestamp + ttlMs is in the past"
+  }
+}

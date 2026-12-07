@@ -1,0 +1,13 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01KDV1E1S92AWVEWE1SMV3K8D3",
+  "kind": "node.heartbeat",
+  "source": "node:venue",
+  "target": "node:director",
+  "sequence": 48,
+  "payloadVersion": 1,
+  "payload": {
+    "instanceId": "01KKJZS2YFSTBQQ5W6ASQZ1Y2K",
+    "uptimeMs": 123456
+  }
+}

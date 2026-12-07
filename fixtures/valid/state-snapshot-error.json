@@ -1,0 +1,18 @@
+{
+  "specVersion": "0.1",
+  "messageId": "01KRJCSA910R93RG85XK02382H",
+  "kind": "state.snapshot",
+  "sessionId": "session:01K84G7ZWYRD6Z1RV0WHE6M111",
+  "source": "node:venue",
+  "target": "node:director",
+  "timestamp": "2026-12-07T09:30:00.000Z",
+  "payloadVersion": 1,
+  "payload": {
+    "authority": "node:venue",
+    "scope": "session:01K84G7ZWYRD6Z1RV0WHE6M111",
+    "schemaVersion": 1,
+    "revision": 0,
+    "state": {},
+    "error": "targetUnavailable"
+  }
+}

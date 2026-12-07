@@ -2,7 +2,7 @@
 
 DASP is an open, platform-neutral protocol for connecting realtime experiences, narrative intelligence, game engines, XR runtimes, robots, sensors, media systems, and other spatial-capable nodes.
 
-**Status:** v0.1 pre-alpha  
+**Status:** `v0.1.0-alpha.1` candidate  
 **License:** Apache-2.0
 
 ## Core rule
@@ -26,11 +26,18 @@ The same contract should be usable by an Unreal game, Unity application, Apple V
 
 ```text
 SPEC.md                       normative design
-schemas/                      executable JSON Schemas
+schemas/                      executable JSON Schemas, kinds.json (kind → payload schema), SHA256SUMS
 docs/                         architecture and agent rules
 roadmap/STATE.md              implementation queue / ground truth
 fixtures/                     shared conformance vectors
-packages/                     language bindings (planned)
+packages/python/              reference validator and fixture runner
+```
+
+Run the conformance corpus:
+
+```bash
+pip install -e "packages/python[test]"
+pytest packages/python
 ```
 
 The first alpha is complete when two fake nodes can register, advertise a capability, exchange an idempotent action request/result flow, reject an expired action, and validate the exchange against the same schemas used by every SDK.

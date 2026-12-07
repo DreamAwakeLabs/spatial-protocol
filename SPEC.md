@@ -1,6 +1,6 @@
 # Dream Awake Spatial Protocol (DASP) v0.1
 
-**Status:** pre-alpha / normative design, executable schemas still under verification  
+**Status:** `v0.1.0-alpha.1` candidate. The alpha scope and what is deferred are in §18 and `docs/VERSIONING.md`  
 **Encoding:** UTF-8 JSON  
 **Initial transport profile:** WebSocket  
 **Schema source of truth:** JSON Schema 2020-12  
@@ -187,6 +187,22 @@ A node MUST NOT execute side-effecting actions from a connection before receivin
 
 When heartbeat timeout is exceeded, capability availability from that node is revoked before new actions are routed to it.
 
+Lifecycle payloads:
+
+```json
+// node.welcome: the negotiated version and heartbeat policy are required
+{ "nodeId": "node:venue", "instanceId": "01KKJZS2YFSTBQQ5W6ASQZ1Y2K", "negotiatedSpecVersion": "0.1",
+  "heartbeat": { "intervalMs": 5000, "timeoutMs": 15000 } }
+
+// node.heartbeat: every field optional; an empty payload is a valid heartbeat
+{ "instanceId": "01KKJZS2YFSTBQQ5W6ASQZ1Y2K", "uptimeMs": 123456 }
+
+// node.goodbye: the sender is leaving on purpose; the receiver closes the transport
+{ "reason": "operator tool done" }
+```
+
+Any frame from a peer counts as liveness. A node closes a transport it has heard nothing on for `heartbeat.timeoutMs`.
+
 ## 7. Capability discovery
 
 A capability descriptor identifies semantic behavior, not a function name:
@@ -200,6 +216,8 @@ A capability descriptor identifies semantic behavior, not a function name:
   "metadata": {}
 }
 ```
+
+`capability` and `capabilityVersion` are required. `concurrency` is one of `parallel`, `serial`, or `replaceByKey`. One `capability.announce` carries one descriptor.
 
 Discovery is not authorization. The router/executor must still enforce policy, actor/target validity, local safety, and capability-specific validation.
 
@@ -291,7 +309,7 @@ Every physically meaningful action SHOULD produce a terminal result so narrative
 
 ## 11. Cancellation and concurrency
 
-`action.cancel` requests cancellation by `actionId`. Cancellation is best-effort unless the capability contract says otherwise. The executor emits a terminal result reflecting what actually happened.
+`action.cancel` requests cancellation by `actionId` (payload `{ "actionId": "<ULID>" }`, optional `reason`). Cancellation is best-effort unless the capability contract says otherwise. The executor emits a terminal result reflecting what actually happened. An executor that cannot stop an action answers with the result it holds for that `actionId`, or `rejected` / `targetUnavailable` when it holds none.
 
 Capabilities may declare concurrency semantics such as `parallel`, `serial`, or `replaceByKey`. A `concurrencyKey` can make gaze, speech, visual cue, or similar streams replace an older action without inventing platform-specific APIs.
 
@@ -300,6 +318,16 @@ Capabilities may declare concurrency semantics such as `parallel`, `serial`, or 
 DASP supports `state.request` and `state.snapshot` so a reconnecting or newly joined node can recover authoritative projections without replaying every historical message.
 
 Snapshots identify the authority/source, scope, schema version, and monotonic source revision where available.
+
+```json
+// state.request: scope is chosen by the authority, for example an entity ID or a well-known word
+{ "scope": "session:01KFRBVQSPJV1E7H2D8NQ1EPGT" }
+
+// state.snapshot
+{ "authority": "node:venue", "scope": "session:01KFRBVQSPJV1E7H2D8NQ1EPGT", "schemaVersion": 1, "revision": 4821, "state": {} }
+```
+
+`schemaVersion` versions the shape of `state`, which the authority defines. A request that cannot be answered gets a snapshot with `"revision": 0`, an empty `state`, and an `error` code from §10. It never gets a different scope's state.
 
 DASP does not prescribe a global state database. Each subsystem owns its authoritative domain and exposes the projections other nodes need.
 
@@ -375,13 +403,30 @@ WS  /dasp
 
 Transport authentication is implementation/deployment policy. The authenticated identity must agree with the envelope `source`.
 
+### Protocol errors
+
+`protocol.error` reports a frame the receiver could not process: `{ "code": "<code>", "message": "<reason>" }`, with `causationId` naming the offending message when it had a readable `messageId`. Recommended stable codes:
+
+| `code` | When |
+|---|---|
+| `helloRequired` | the first frame was not a valid `node.hello`; the receiver closes the transport |
+| `invalidEnvelope` | the frame is not a valid envelope, or its payload fails its schema |
+| `invalidPayload` | the payload is well-formed but cannot be acted on |
+| `unsupportedKind` | the receiver does not handle this message kind |
+
+An invalid frame after the welcome does not close the transport.
+
 ## 18. Conformance strategy
 
 JSON Schema is normative. The repository maintains language-neutral valid/invalid fixtures. Every SDK must run the same fixtures.
 
+A message is validated in two steps: the envelope against `schemas/envelope.schema.json`, then `payload` against the schema `schemas/kinds.json` names for the envelope's `kind`. A kind that file does not list is validated at the envelope level only. Every file in `fixtures/valid/` MUST pass and every file in `fixtures/invalid/` MUST fail. Validators MUST enforce `format: date-time`. `schemas/SHA256SUMS` lets an implementation that vendors the schemas pin the exact set.
+
 A tiny correct SDK is preferred to an elaborate generator that produces subtly incompatible models.
 
-v0.1 alpha acceptance requires at least:
+`v0.1.0-alpha.1` covers the kinds a production node already exchanges: `node.hello`, `node.welcome`, `node.heartbeat`, `node.goodbye`, `capability.announce`, `event.observed`, `action.request`, `action.cancel`, `action.result`, `state.request`, `state.snapshot`, and `protocol.error`, plus the semantic transform. Its acceptance is items 1, 5, and the validator half of 6 below, limited to those kinds. `node.offline`, `capability.revoke`, `intent.*`, and `stream.*` have no payload schema yet and follow in a later alpha with the remaining items.
+
+Full v0.1 acceptance requires at least:
 
 1. envelope/entity/node schemas;
 2. capability schemas;
